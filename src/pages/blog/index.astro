@@ -38,8 +38,9 @@ function opening(body = "") {
               {post.data.crosspost && <span class="ml-2 rounded-sm border border-black/15 px-1.5 py-0.5 text-xs font-normal dark:border-white/20">crosspost</span>}
             </p>
             {opening(post.body).map((paragraph) => <p class="leading-relaxed">{paragraph}</p>)}
-            <a href={`/blog/${post.id}`} class="inline-block font-medium underline underline-offset-4">
-              Continue reading &rarr;
+            <a href={`/blog/${post.id}`} class="group inline-flex items-center gap-2 continue-reading rounded-full px-5 py-2 text-sm font-medium text-white no-underline transition-shadow hover:text-white hover:shadow-lg dark:bg-white dark:text-black dark:hover:text-black">
+              Continue reading
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">&rarr;</span>
             </a>
           </article>
         ))
