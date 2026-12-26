@@ -18,6 +18,7 @@ import logoWhite from "../assets/logo-white.png";
         </div>
       </Link>
       <nav class="flex items-center gap-6 text-[0.95rem]">
+        <a href="/" data-nav class="decoration-2 underline-offset-8 transition-colors hover:text-black aria-[current=page]:text-black aria-[current=page]:underline dark:hover:text-white dark:aria-[current=page]:text-white">Home</a>
         <a href="/blog" data-nav class="decoration-2 underline-offset-8 transition-colors hover:text-black aria-[current=page]:text-black aria-[current=page]:underline dark:hover:text-white dark:aria-[current=page]:text-white">Blog</a>
         <a href="/projects" data-nav class="decoration-2 underline-offset-8 transition-colors hover:text-black aria-[current=page]:text-black aria-[current=page]:underline dark:hover:text-white dark:aria-[current=page]:text-white">Projects</a>
         <button
@@ -46,7 +47,7 @@ import logoWhite from "../assets/logo-white.png";
 <script>
   function markCurrentPage() {
     document.querySelectorAll<HTMLAnchorElement>("a[data-nav]").forEach((link) =>
-      location.pathname.startsWith(link.pathname)
+      (link.pathname === "/" ? location.pathname === "/" : location.pathname.startsWith(link.pathname))
         ? link.setAttribute("aria-current", "page")
         : link.removeAttribute("aria-current"),
     );

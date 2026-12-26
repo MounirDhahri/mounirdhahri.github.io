@@ -88,7 +88,7 @@ const related = posts
           </div>
         )}        
       </div>
-      <h1 class="post-title animate">
+      <h1 class="post-title" transition:name={`title-${post.id}`}>
         {post.data.title}
       </h1>
       {
