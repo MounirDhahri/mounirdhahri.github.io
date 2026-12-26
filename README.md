@@ -6,7 +6,7 @@
     </picture>
   </a>
   <br><br>
-  <p>I'm from Tunisia, living in Berlin, and I'm a staff engineer at <a href="https://www.artsy.net">Artsy</a>.<br>
+  <p>I'm from Tunisia, living in Berlin, and I'm a Staff Engineer at <a href="https://www.artsy.net">Artsy</a>.<br>
   This is my personal site and blog, where I write about software engineering and building with AI agents.</p>
   <p>
     <a href="https://mounirdhahri.github.io"><b>Visit the site</b></a> ·
