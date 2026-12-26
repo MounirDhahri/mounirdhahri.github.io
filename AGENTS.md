@@ -18,6 +18,7 @@ Pushing to `gh-pages` deploys the live site through `.github/workflows/deploy.ym
 - Links to other sites open in a new tab on their own. Write them as normal Markdown links.
 - Code blocks use Expressive Code. Add a file name with ` ```ts title="app.ts" `, mark lines with `{2-3}`, or show a diff with `ins={2} del={1}`.
 - Frontmatter follows the schema in `src/content.config.ts`: `title`, `description`, `date`, optional `tags`, `draft`, `crosspost`.
+- Icons are SVG files in `src/icons/`, used as `<Icon name="github" />` from `astro-icon/components`.
 - Site title, descriptions and social links live in `src/consts.ts`.
 - Keep the author's wording. Fix only what breaks the build or the layout, and ask before any other edit.
 
