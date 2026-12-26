@@ -33,16 +33,16 @@ const blog = (await getCollection("blog"))
   <Container>
     <aside data-pagefind-ignore>
       <div class="space-y-16">
-        <section class="flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <article class="space-y-4">
-            <h1 class="text-2xl font-semibold text-black dark:text-white">Hi, I'm Mounir.</h1>
+        <section class="flex flex-col-reverse items-start gap-8 rounded-2xl bg-black p-6 text-white/80 sm:flex-row sm:items-center sm:justify-between sm:p-10 dark:border dark:border-white/15">
+          <div class="space-y-4">
+            <h1 class="text-3xl font-semibold text-white">Hi, I'm Mounir.</h1>
             <p>
               I'm from Tunisia and I work at Artsy. I started as a mobile engineer,
               went full stack, and these days no title quite fits. I like building
               things efficiently, helping others do the same, and moving between teams
               to wherever I'm useful.
             </p>
-          </article>
+          </div>
           <Image src={photo} alt="Mounir Dhahri" width={460} quality="max" class="size-40 shrink-0 rounded-lg object-cover object-top sm:size-52" />
         </section>
 
