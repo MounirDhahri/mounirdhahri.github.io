@@ -1,25 +1,73 @@
 <div id="reading-progress" aria-hidden="true" class="fixed left-0 top-0 z-[60] h-0.5 w-full origin-left scale-x-0 bg-black dark:bg-white"></div>
 
 <script>
-  function update() {
+  let shown = 0;
+  let target = 0;
+  let frame = 0;
+  let celebrated = false;
+
+  function confetti() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#2dd4bf", "#3b82f6", "#8b5cf6", "#f59e0b"];
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement("span");
+      piece.setAttribute("aria-hidden", "true");
+      piece.dataset.confetti = "";
+      piece.style.cssText = `position:fixed;top:-12px;left:${Math.random() * 100}vw;width:7px;height:11px;border-radius:2px;z-index:70;pointer-events:none;background:${colors[i % colors.length]}`;
+      document.body.append(piece);
+      piece
+        .animate(
+          [
+            { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+            { transform: `translate(${(Math.random() - 0.5) * 160}px, ${55 + Math.random() * 40}vh) rotate(${Math.random() * 720}deg)`, opacity: 0 },
+          ],
+          { duration: 1800 + Math.random() * 1200, delay: Math.random() * 300, easing: "cubic-bezier(0.3, 0.6, 0.6, 1)", fill: "backwards" },
+        )
+        .finished.then(() => piece.remove());
+    }
+  }
+
+  function draw() {
     const bar = document.getElementById("reading-progress");
+    if (bar) bar.style.scale = `${shown} 1`;
+    const percent = `${Math.round(shown * 100)}%`;
+    const sideBar = document.querySelector<HTMLElement>("[data-read-bar]");
+    const sideText = document.querySelector("[data-read-percent]");
+    if (sideBar) sideBar.style.width = `${shown * 100}%`;
+    if (sideText) sideText.textContent = percent;
+  }
+
+  // Eases towards the scroll position, so a jump to another section counts up to it.
+  function step() {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    shown = still || Math.abs(target - shown) < 0.002 ? target : shown + (target - shown) * 0.12;
+    draw();
+    // Once per article, however often the reader scrolls back to the end.
+    if (shown === 1 && !celebrated) {
+      celebrated = true;
+      confetti();
+    }
+    frame = shown === target ? 0 : requestAnimationFrame(step);
+  }
+
+  function update() {
     const article = document.querySelector("[data-post-body]");
-    if (!bar || !article) return;
+    if (!article) return;
     const { top, height } = article.getBoundingClientRect();
     const header = document.querySelector(".post-header");
     const sidebar = document.querySelector("[data-article-sidebar]");
     if (header && sidebar) sidebar.toggleAttribute("data-stuck", header.getBoundingClientRect().bottom < 112);
-    const read = -top / Math.max(height - innerHeight, 1);
-    const share = Math.min(Math.max(read, 0), 1);
-    bar.style.scale = `${share} 1`;
-    const sideBar = document.querySelector<HTMLElement>("[data-read-bar]");
-    const sideText = document.querySelector("[data-read-percent]");
-    if (sideBar) sideBar.style.width = `${share * 100}%`;
-    if (sideText) sideText.textContent = `${Math.round(share * 100)}%`;
+    target = Math.min(Math.max(-top / Math.max(height - innerHeight, 1), 0), 1);
+    frame ||= requestAnimationFrame(step);
   }
 
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
-  document.addEventListener("astro:after-swap", update);
+  document.addEventListener("astro:after-swap", () => {
+    shown = 0;
+    celebrated = false;
+    draw();
+    update();
+  });
   update();
 </script>
