@@ -1,19 +1,31 @@
 ---
+import "@fontsource-variable/source-serif-4";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
-import BackToPrevious from "@components/BackToPrevious.astro";
 import { SITE } from "@consts";
+import { Image } from "astro:assets";
+import logoBlack from "../assets/logo-full-black.png";
+import logoWhite from "../assets/logo-full-white.png";
 ---
 
-<Layout title="404" description={SITE.DESCRIPTION}>
+<Layout title="Page not found" description={SITE.DESCRIPTION}>
   <Container>
-    <div class="mt-16 grid place-items-center gap-3">
-      <h4 class="animate text-2xl font-semibold text-black dark:text-white">
-        404: Page not found
-      </h4>
-      <span class="animate">
-        <BackToPrevious href="/">Go to home page</BackToPrevious>
-      </span>
+    <div class="flex flex-col items-center text-center">
+      <div class="animate">
+        <Image src={logoBlack} alt={SITE.TITLE} width={360} quality="max" loading="eager" class="w-56 dark:hidden sm:w-72" />
+        <Image src={logoWhite} alt={SITE.TITLE} width={360} quality="max" loading="eager" class="hidden w-56 dark:block sm:w-72" />
+      </div>
+      <p class="animate mt-12 font-mono text-xs uppercase tracking-widest">Error 404</p>
+      <h1 class="post-title animate mt-4">This page doesn't exist.</h1>
+      <p class="animate mt-4 text-lg">The link may be old, or the address has a typo.</p>
+      <div data-touch class="animate mt-10 flex flex-wrap items-center justify-center gap-6">
+        <a href="/" class="continue-reading rounded-lg px-5 py-2 text-sm font-medium text-white dark:text-black">
+          Back home
+        </a>
+        <a href="/blog" class="text-sm underline underline-offset-4 hover:text-black dark:hover:text-white">
+          Read the blog
+        </a>
+      </div>
     </div>
   </Container>
 </Layout>
