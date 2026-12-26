@@ -1,0 +1,57 @@
+---
+type Props = { id: string; title: string; variant: "tree" | "row" };
+const { id, title, variant } = Astro.props;
+const url = new URL(`/blog/${id}`, Astro.site).href;
+const tree = variant === "tree";
+
+const links = [
+  ["X.com", `https://x.com/intent/post?${new URLSearchParams({ text: title, url })}`],
+  ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?${new URLSearchParams({ url })}`],
+  // mailto needs %20 for spaces, which URLSearchParams does not give.
+  ["Email", `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`],
+];
+
+const item = tree
+  ? "text-left transition-colors before:mr-2 before:opacity-40 before:content-['└'] hover:text-black dark:hover:text-white"
+  : "rounded-full border border-black/15 px-3 py-1 transition-colors hover:border-black/40 hover:text-black dark:border-white/20 dark:hover:border-white/50 dark:hover:text-white";
+---
+
+<ul class:list={["font-mono text-[0.8rem]", tree ? "space-y-1.5" : "flex flex-wrap gap-2"]}>
+  {links.map(([name, href]) => (
+    <li>
+      <a href={href} target="_blank" rel="noopener" class={item}>{name}</a>
+    </li>
+  ))}
+  <li>
+    <button type="button" data-copy-url={url} class={item}>Copy URL</button>
+  </li>
+  <li>
+    <button type="button" data-copy-markdown={`/blog/${id}.md`} class={item}>Copy markdown</button>
+  </li>
+</ul>
+
+<script>
+  const asText = (value: string) => new Blob([value], { type: "text/plain" });
+
+  // Delegated, so it keeps working after view transitions replace the buttons.
+  document.addEventListener("click", async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>("[data-copy-url], [data-copy-markdown]");
+    if (!button) return;
+    const { copyUrl, copyMarkdown } = button.dataset;
+    // Handing the clipboard a promise keeps Safari's permission from the click.
+    const text = copyUrl
+      ? Promise.resolve(asText(copyUrl))
+      : fetch(copyMarkdown!).then(async (response) => {
+          if (!response.ok) throw new Error(`${response.status}`);
+          return asText(await response.text());
+        });
+    const label = (button.dataset.label ??= button.textContent!);
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": text })]);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Could not copy";
+    }
+    setTimeout(() => (button.textContent = label), 2000);
+  });
+</script>

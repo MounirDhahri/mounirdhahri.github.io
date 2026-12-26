@@ -11,9 +11,10 @@ import ArrowCard from "@components/ArrowCard.astro";
 import SideToc from "@components/SideToc.astro";
 import ReadingProgress from "@components/ReadingProgress.astro";
 import "@fontsource-variable/source-serif-4";
-import PostMeta from "@components/PostMeta.astro";
 import HeadingLinks from "@components/HeadingLinks.astro";
-import CopyMarkdown from "@components/CopyMarkdown.astro";
+import Share from "@components/Share.astro";
+import ArticleSidebar from "@components/ArticleSidebar.astro";
+import PostMeta from "@components/PostMeta.astro";
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
@@ -75,7 +76,8 @@ const related = posts
   image={`/og/${post.id}.png`}
   canonical={post.data.crosspost?.url}
 >
-  <div class="md:px-8 xl:px-0">
+  <div class="mx-auto max-w-[84rem] xl:grid xl:grid-cols-[18rem_minmax(0,1fr)] xl:gap-x-20">
+  <div class="min-w-0 md:px-8 xl:col-start-2 xl:px-0">
   <Container>
     <nav aria-label="Breadcrumb" class="animate text-sm">
       <ol class="flex items-center gap-2 whitespace-nowrap">
@@ -102,10 +104,12 @@ const related = posts
           </p>
         )
       }
-      <div>
-        <CopyMarkdown id={post.id} />
-      </div>
     </div>
+  </Container>
+  </div>
+  <ArticleSidebar id={post.id} title={post.data.title} headings={headings} minutes={post.body ? readingTime(post.body) : undefined} />
+  <div class="min-w-0 md:px-8 xl:col-start-2 xl:row-start-2 xl:px-0">
+  <Container>
     {
       series.length > 1 && (
         <nav aria-label="Series" class="animate mb-10 rounded-xl border border-black/10 p-5 text-sm dark:border-white/15">
@@ -134,8 +138,14 @@ const related = posts
       )
     }
     <article class="post animate">
-      <Content />
+      <div data-post-body>
+        <Content />
+      </div>
       <HeadingLinks />
+      <div class="not-prose mt-16 space-y-3 xl:hidden">
+        <p class="font-semibold">Share</p>
+        <Share id={post.id} title={post.data.title} variant="row" />
+      </div>
       {
         related.length > 0 && (
           <section class="not-prose mt-24 space-y-4">
@@ -152,6 +162,7 @@ const related = posts
       </div>
     </article>
   </Container>
+  </div>
   </div>
   <ReadingProgress />
   {headings.length > 0 && <SideToc headings={headings} />}

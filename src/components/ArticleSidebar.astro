@@ -1,0 +1,46 @@
+---
+import type { MarkdownHeading } from "astro";
+import Share from "@components/Share.astro";
+
+type Props = { id: string; title: string; headings: MarkdownHeading[]; minutes?: string };
+const { id, title, headings, minutes } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const label = "font-mono text-xs uppercase tracking-widest opacity-50";
+---
+
+<aside data-article-sidebar class="group/side sticky top-28 hidden h-[calc(100vh-8.5rem)] flex-col gap-6 self-start pl-6 xl:col-start-1 xl:row-start-2 xl:flex">
+  {/* The title only joins the map once the page's own title has scrolled away. */}
+  <div class="-mb-6 grid grid-rows-[0fr] opacity-0 transition-all duration-300 group-data-stuck/side:mb-0 group-data-stuck/side:grid-rows-[1fr] group-data-stuck/side:opacity-100 motion-reduce:transition-none">
+    <div class="overflow-hidden">
+      <p class="line-clamp-3 font-semibold leading-snug text-black dark:text-white">{title}</p>
+    </div>
+  </div>
+  {items.length > 0 && (
+    <nav data-side-toc aria-label="On this page" class="flex min-h-0 flex-col gap-3">
+      <p class={label}>Tree</p>
+      <ul class="space-y-1.5 overflow-y-auto font-mono text-[0.8rem] leading-snug">
+        {items.map((heading) => (
+          <li class:list={[heading.depth === 3 && "pl-5"]}>
+            <a href={`#${heading.slug}`} class="flex gap-2 opacity-70 transition hover:opacity-100 aria-[current]:font-semibold aria-[current]:text-black aria-[current]:opacity-100 dark:aria-[current]:text-white">
+              <span aria-hidden="true" class="opacity-40">└</span>
+              <span>{heading.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <div class="space-y-2">
+    <div class="flex items-center gap-3">
+      <div class="h-2 flex-1 overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
+        <div data-read-bar class="h-full w-0 bg-[linear-gradient(90deg,#2dd4bf,#3b82f6,#8b5cf6)]"></div>
+      </div>
+      <span data-read-percent class="w-9 text-right font-mono text-xs tabular-nums">0%</span>
+    </div>
+    {minutes && <p class={label}>{minutes}</p>}
+  </div>
+  <div class="mt-auto space-y-3">
+    <p class={label}>Share</p>
+    <Share id={id} title={title} variant="tree" />
+  </div>
+</aside>
