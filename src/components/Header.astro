@@ -2,13 +2,18 @@
 import Container from "@components/Container.astro";
 import Link from "@components/Link.astro";
 import { SITE } from "@consts";
+import { Image } from "astro:assets";
+import logoBlack from "../assets/logo-black.png";
+import logoWhite from "../assets/logo-white.png";
 ---
 
 <header transition:persist>
   <Container>
     <div class="flex flex-wrap items-center justify-between gap-y-2">
       <Link href="/" underline={false}>
-        <div class="text-2xl font-bold tracking-tight text-black dark:text-white">
+        <div class="flex items-center gap-3 text-2xl font-bold tracking-tight text-black dark:text-white">
+          <Image src={logoBlack} alt="" height={64} class="h-8 w-auto dark:hidden" />
+          <Image src={logoWhite} alt="" height={64} class="hidden h-8 w-auto dark:block" />
           {SITE.TITLE}
         </div>
       </Link>
