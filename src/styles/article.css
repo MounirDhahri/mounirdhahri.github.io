@@ -313,3 +313,6 @@ footer.site-footer #back-to-top:focus-visible {
     animation: none;
   }
 }
+.post .expressive-code {
+  margin-block: 1.75rem;
+}
