@@ -14,6 +14,7 @@ Pushing to `gh-pages` deploys the live site through `.github/workflows/deploy.ym
 
 - Each post is a folder: `src/content/blog/<slug>/index.md` (or `.mdx`), with its images next to it, linked as `./image.png`. The folder name is the URL.
 - For a callout, start a quote with `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` on its own line. A quote without one stays a plain quote.
+- To embed a video or a post from X, name the file `index.mdx`, add `import { YouTube, Tweet } from "astro-embed";` below the front matter, then use `<YouTube id="…" />` or `<Tweet id="…" />` with the link.
 - Frontmatter follows the schema in `src/content.config.ts`: `title`, `description`, `date`, optional `tags`, `draft`, `crosspost`.
 - Site title, descriptions and social links live in `src/consts.ts`.
 - Keep the author's wording. Fix only what breaks the build or the layout, and ask before any other edit.
