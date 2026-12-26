@@ -162,3 +162,67 @@ article.post th {
 .post-hero a:hover {
   background: rgb(255 255 255 / 0.12);
 }
+
+/* Black footer with the moving frame colours along its top edge. */
+footer.site-footer {
+  position: relative;
+  padding-block: 3.5rem;
+  background: #000;
+  color: rgb(255 255 255 / 0.75);
+}
+footer.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf) 0 0 / 200% 100%;
+  animation: stripe-slide 6s linear infinite;
+}
+@keyframes stripe-slide {
+  to {
+    background-position: -200% 0;
+  }
+}
+/* Plain icons like the header's search, with its underline for the active theme. */
+footer.site-footer button[id$="theme-button"] {
+  position: relative;
+  border: 0;
+  background: none;
+  color: rgb(255 255 255 / 0.6);
+  transition: color 0.3s;
+}
+footer.site-footer button[id$="theme-button"]:hover,
+footer.site-footer button[id$="theme-button"]:focus-visible,
+footer.site-footer button[id$="theme-button"][class~="bg-black/5"] {
+  color: #fff;
+}
+footer.site-footer button[id$="theme-button"][class~="bg-black/5"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.5rem 0;
+  height: 2px;
+  background: currentColor;
+}
+footer.site-footer button[id$="theme-button"] svg {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+/* The back to top button sits above the footer, on the page. */
+footer.site-footer div.absolute {
+  top: -6.5rem;
+}
+footer.site-footer #back-to-top {
+  border: 0;
+  color: #18181b;
+}
+.dark footer.site-footer #back-to-top {
+  color: #fff;
+}
+.dark footer.site-footer {
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  footer.site-footer::before {
+    animation: none;
+  }
+}
