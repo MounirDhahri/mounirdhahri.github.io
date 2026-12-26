@@ -83,3 +83,82 @@ article.post th {
   background: #242422;
   color: #b9b8b2;
 }
+
+/* Black title panel with the same moving frame as the home photo. */
+.post-hero {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 4px solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(#000, #000) padding-box,
+    conic-gradient(from var(--frame-angle), #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf) border-box;
+  color: rgb(255 255 255 / 0.8);
+  animation: frame-spin 6s linear infinite;
+}
+.photo-frame {
+  background: conic-gradient(from var(--frame-angle), #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf);
+  animation: frame-spin 6s linear infinite;
+}
+.frame-on-hover a::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 3px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--frame-angle), #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf);
+  /* Cuts out the middle, leaving only the ring. */
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.frame-on-hover a:hover::before,
+.frame-on-hover a:focus-visible::before {
+  opacity: 1;
+  animation: frame-spin 6s linear infinite;
+}
+.continue-reading {
+  border: 4px solid transparent;
+  background:
+    linear-gradient(#000, #000) padding-box,
+    conic-gradient(from var(--frame-angle), #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf) border-box;
+  animation: frame-spin 6s linear infinite;
+}
+
+.dark .continue-reading {
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--frame-angle), #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf) border-box;
+}
+
+@property --frame-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes frame-spin {
+  to {
+    --frame-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-hero,
+  .photo-frame,
+  .continue-reading,
+  .frame-on-hover a::before {
+    animation: none !important;
+  }
+}
+.post-hero .post-title,
+.dark .post-hero .post-title {
+  color: #fff;
+}
+.post-hero a,
+.post-hero a:hover {
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.3);
+}
+.post-hero a:hover {
+  background: rgb(255 255 255 / 0.12);
+}
