@@ -37,4 +37,4 @@ export const SOCIALS: Socials = [
 ];
 
 // The site code chosen at goatcounter.com. Empty means no visitor stats.
-export const GOATCOUNTER_CODE: string = "";
+export const GOATCOUNTER_CODE: string = "mounirdhahri";
