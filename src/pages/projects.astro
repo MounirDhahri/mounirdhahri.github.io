@@ -1,0 +1,98 @@
+---
+import { Image } from "astro:assets";
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/Container.astro";
+import { PROJECTS } from "@consts";
+import fleetsLogo from "../assets/fleets-logo.svg?url";
+import eigen from "../assets/eigen.png";
+import force from "../assets/force.png";
+import "@fontsource-variable/source-serif-4";
+
+const featured = [
+  {
+    name: "Fleets",
+    href: "https://github.com/artsy/fleets",
+    tag: "automation",
+    text: "An Artsy project I'm the point person for. Roll out the same change across many repos, with scripts or agents.",
+    color: "from-teal-500/15",
+    logo: fleetsLogo,
+  },
+  {
+    name: "Versions atlas",
+    href: "https://github.com/MounirDhahri/versions-atlas",
+    tag: "VS Code extension",
+    text: "Hover over a dependency in package.json and see its version across your projects.",
+    color: "from-amber-500/15",
+  },
+];
+
+const apps = [
+  { name: "Eigen", tag: "mobile", text: "The Artsy mobile app.", image: eigen },
+  { name: "Force", tag: "web", text: "Artsy.net, the Artsy website.", image: force },
+];
+
+const others = [
+  { name: "Metaphysics", tag: "API", text: "Artsy's GraphQL API." },
+  { name: "Duchamp", tag: "CI", text: "Shared GitHub workflows, including AI code review." },
+  { name: "Palette-mobile", tag: "design system", text: "The design system for Artsy's mobile apps." },
+];
+
+const card =
+  "group flex flex-col rounded-xl border border-black/10 p-5 transition duration-300 hover:-translate-y-1 hover:border-black/30 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/15 dark:hover:border-white/40";
+const pill = "rounded-full border border-black/15 px-2 py-0.5 text-xs dark:border-white/20";
+---
+
+<Layout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
+  <Container>
+    <div class="animate space-y-6">
+      <h1 class="post-title">Projects I contribute to</h1>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          featured.map((project) => (
+            <a href={project.href} target="_blank" rel="noopener" class:list={[card, "gap-3 bg-gradient-to-br to-transparent", project.color]}>
+              <span class:list={[pill, "self-start"]}>{project.tag}</span>
+              <span class="post-title flex items-center gap-2">
+                {project.logo ? (
+                  <img data-no-zoom src={project.logo} alt={project.name} width="1609" height="549" class="h-14 w-auto rounded-md dark:bg-white dark:p-2" />
+                ) : (
+                  project.name
+                )}
+                <span class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+              </span>
+              <span>{project.text}</span>
+            </a>
+          ))
+        }
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          apps.map((project) => (
+            <a href={`https://github.com/artsy/${project.name.toLowerCase()}`} target="_blank" rel="noopener" class:list={[card, "gap-2"]}>
+              {project.image && (
+                <Image src={project.image} quality="max" widths={[600, 1000, 1242]} sizes="(min-width: 640px) 500px, 100vw" alt={project.name === "Eigen" ? "The Artsy iOS app, from its App Store listing" : "The artsy.net home page"} class="mb-2 aspect-[4/3] w-full rounded-lg object-cover object-top" />
+              )}
+              <span class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-black dark:text-white">{project.name}</span>
+                <span class={pill}>{project.tag}</span>
+              </span>
+              <span class="text-sm">{project.text}</span>
+            </a>
+          ))
+        }
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+        {
+          others.map((project) => (
+            <a href={`https://github.com/artsy/${project.name.toLowerCase()}`} target="_blank" rel="noopener" class:list={[card, "gap-2"]}>
+              <span class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-black dark:text-white">{project.name}</span>
+                <span class={pill}>{project.tag}</span>
+              </span>
+              <span class="text-sm">{project.text}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</Layout>

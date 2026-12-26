@@ -16,9 +16,9 @@ export const BLOG: Metadata = {
   DESCRIPTION: "Articles on software engineering.",
 };
 
-export const CROSSPOSTS: Metadata = {
-  TITLE: "Crossposts",
-  DESCRIPTION: "Articles I wrote for other blogs, copied here so they stay together.",
+export const PROJECTS: Metadata = {
+  TITLE: "Projects",
+  DESCRIPTION: "Projects and open source work.",
 };
 
 export const SOCIALS: Socials = [
