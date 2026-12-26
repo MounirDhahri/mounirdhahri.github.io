@@ -32,6 +32,38 @@ article.post blockquote p::before,
 article.post blockquote p::after {
   content: none;
 }
+article.post .callout {
+  --accent: #3b82f6;
+  margin: 1.75em 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  padding: 1rem 1.25rem;
+}
+article.post .callout > * {
+  margin: 0.75em 0 0;
+}
+article.post .callout > .callout-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--accent) 65%, black);
+}
+.dark article.post .callout > .callout-title {
+  color: color-mix(in srgb, var(--accent) 65%, white);
+}
+article.post .callout-tip {
+  --accent: #14b8a6;
+}
+article.post .callout-important {
+  --accent: #8b5cf6;
+}
+article.post .callout-warning {
+  --accent: #f59e0b;
+}
+article.post .callout-caution {
+  --accent: #ef4444;
+}
 article.post p a,
 article.post li a,
 article.post td a {
