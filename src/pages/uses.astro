@@ -1,0 +1,97 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+import "@fontsource-variable/source-serif-4";
+
+const files = import.meta.glob<string>("../assets/uses/*.{png,svg}", { eager: true, query: "?url", import: "default" });
+const icon = (name: string) => files[`../assets/uses/${name}.png`] ?? files[`../assets/uses/${name}.svg`];
+
+type Tool = [name: string, icon: string, url: string];
+type Row = { name: string; tools?: Tool[]; text?: string; link?: [label: string, url: string] };
+
+const rows: Row[] = [
+  {
+    name: "Agents",
+    tools: [["Claude Code", "claude", "https://claude.com/product/claude-code"], ["Codex", "openai", "https://openai.com/codex"], ["Gemini", "googlegemini", "https://gemini.google.com"]],
+    text: "Claude Code is the harness I use most.",
+  },
+  {
+    name: "Always-on agent",
+    tools: [["Hermes Agent", "hermes", "https://github.com/NousResearch/hermes-agent"]],
+    text: "An open source agent from Nous Research that keeps running and remembers between sessions.",
+  },
+  {
+    name: "Memory for agents",
+    tools: [["Beads", "", "https://github.com/gastownhall/beads"]],
+    text: "Keeps tasks and what depends on what, so agents don't lose context on long pieces of work.",
+  },
+  { name: "IDE (is that even a thing these days)", tools: [["Grok Build / Cursor", "cursor", "https://cursor.com"]] },
+  {
+    name: "Terminal",
+    tools: [["Ghostty", "ghostty", "https://ghostty.org"], ["Herdr", "herdr", "https://herdr.dev"]],
+    text: "Herdr runs each agent in a pane I can watch.",
+  },
+  {
+    name: "Shell",
+    tools: [["zsh with Oh My Zsh", "zsh", "https://ohmyz.sh"], ["git", "git", "https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git"], ["zsh-autosuggestions", "", "https://github.com/zsh-users/zsh-autosuggestions"], ["yarn", "yarn", "https://yarnpkg.com"], ["nvm", "nvm", "https://github.com/nvm-sh/nvm"]],
+  },
+  { name: "Reviewing code", tools: [["Jasper", "jasper", "https://jasperapp.io"]] },
+  { name: "Diagrams", tools: [["Excalidraw", "excalidraw", "https://excalidraw.com"]] },
+  { name: "Notes", tools: [["Obsidian", "obsidian", "https://obsidian.md"]] },
+  {
+    name: "On the Mac",
+    tools: [["Raycast", "raycast", "https://www.raycast.com"], ["FluidVoice", "fluidvoice", "https://github.com/altic-dev/FluidVoice"], ["MiniSim", "minisim", "https://github.com/okwasniewski/MiniSim"]],
+    text: "Raycast is my launcher, FluidVoice takes dictation and MiniSim starts simulators and emulators.",
+  },
+  {
+    name: "Reviewing plans",
+    tools: [["Plannotator", "", "https://plannotator.ai"]],
+    text: "For anything bigger than a small change, the agent writes a plan and waits while I annotate it.",
+  },
+  {
+    name: "Rules I give agents",
+    text: "Keep changes small, prove they work before calling them done, and write in plain English.",
+    link: ["Read my CLAUDE.md", "https://github.com/MounirDhahri/dotfiles/blob/HEAD/dot_claude/CLAUDE.md"],
+  },
+];
+---
+
+<Layout title="Uses" description="How I set up my tools and work with coding agents.">
+  <Container>
+    <div class="animate space-y-8">
+      <div class="space-y-3">
+        <h1 class="post-title">Uses</h1>
+        <p>
+          My setup is mostly about working with coding agents. The files are in
+          <Link href="https://github.com/MounirDhahri/dotfiles" external>my dotfiles</Link>.
+        </p>
+      </div>
+      {
+        rows.map((row) => (
+          <section class="space-y-3 border-t border-black/10 pt-4 dark:border-white/15">
+            <h2 class="font-semibold text-black dark:text-white">{row.name}</h2>
+            {row.tools && (
+              <ul class="flex flex-wrap gap-2">
+                {row.tools.map(([name, file, url]) => (
+                  <li>
+                    <a href={url} target="_blank" rel="noopener" class="flex min-h-11 items-center gap-2 rounded-lg border border-black/10 px-3 py-2 text-sm text-black transition-colors hover:border-black/40 hover:bg-black/5 dark:border-white/15 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5">
+                      {file && <img data-no-zoom src={icon(file)} alt="" width="24" height="24" class:list={["size-6", file === "openai" && "dark:invert"]} />}
+                      {name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {row.text && <p>{row.text}</p>}
+            {row.link && (
+              <p>
+                <Link href={row.link[1]} external>{row.link[0]}</Link>
+              </p>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </Container>
+</Layout>
