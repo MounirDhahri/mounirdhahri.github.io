@@ -5,7 +5,7 @@ import Share from "@components/Share.astro";
 type Props = { id: string; title: string; headings: MarkdownHeading[]; minutes?: string };
 const { id, title, headings, minutes } = Astro.props;
 const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
-const label = "font-mono text-xs uppercase tracking-widest opacity-50";
+const label = "font-mono text-xs uppercase tracking-widest opacity-80";
 ---
 
 <aside data-article-sidebar class="group/side sticky top-28 hidden h-[calc(100vh-8.5rem)] flex-col gap-6 self-start pl-6 xl:col-start-1 xl:row-start-2 xl:flex">
@@ -21,7 +21,7 @@ const label = "font-mono text-xs uppercase tracking-widest opacity-50";
       <ul class="space-y-1.5 overflow-y-auto font-mono text-[0.8rem] leading-snug">
         {items.map((heading) => (
           <li class:list={[heading.depth === 3 && "pl-5"]}>
-            <a href={`#${heading.slug}`} class="flex gap-2 opacity-70 transition hover:opacity-100 aria-[current]:font-semibold aria-[current]:text-black aria-[current]:opacity-100 dark:aria-[current]:text-white">
+            <a href={`#${heading.slug}`} class="flex gap-2 opacity-80 transition hover:opacity-100 aria-[current]:font-semibold aria-[current]:text-black aria-[current]:opacity-100 dark:aria-[current]:text-white">
               <span aria-hidden="true" class="opacity-40">└</span>
               <span>{heading.text}</span>
             </a>
