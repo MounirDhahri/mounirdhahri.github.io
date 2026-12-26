@@ -19,7 +19,7 @@ Pushing to `gh-pages` deploys the live site through `.github/workflows/deploy.ym
 
 ### Crossposts
 
-A crosspost is an article first published somewhere else (for example the Artsy Engineering blog) and copied here in full. Add `crosspost: { name, url }` to its frontmatter. The post page then shows "Originally published on …", sets the canonical URL to the original, and the post appears on `/crossposts` as well as `/blog`.
+A crosspost is an article first published somewhere else (for example the Artsy Engineering blog) and copied here in full. Add `crosspost: { name, url }` to its frontmatter. The post page then shows "Originally published on …", sets the canonical URL to the original, and post lists label it "crosspost".
 
 When importing one:
 - Use the original publication `date`.

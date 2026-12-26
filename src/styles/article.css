@@ -1,0 +1,85 @@
+.post-title,
+article.post :is(h2, h3, h4) {
+  font-family: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  font-weight: 500;
+  color: #1a1a19;
+}
+.post-title {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+article.post {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: #222221;
+}
+article.post h2 {
+  font-size: 1.75rem;
+  margin-top: 2.5em;
+}
+article.post h3 {
+  font-size: 1.35rem;
+}
+article.post blockquote {
+  border-left: 3px solid #dcdbd6;
+  padding-left: 1.5rem;
+  font-style: normal;
+  font-weight: 400;
+  color: inherit;
+}
+article.post blockquote p::before,
+article.post blockquote p::after {
+  content: none;
+}
+article.post p a,
+article.post li a,
+article.post td a {
+  color: #2a55a8;
+  text-decoration-color: #a9bbdc;
+  text-decoration-thickness: 2px;
+}
+article.post table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-top: 1px solid #e4e3df;
+  border-left: 1px solid #e4e3df;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+article.post :is(th, td) {
+  border-right: 1px solid #e4e3df;
+  border-bottom: 1px solid #e4e3df;
+  padding: 0.7rem 1rem;
+  vertical-align: top;
+  text-align: left;
+}
+article.post th {
+  background: #f4f4f2;
+  font-weight: 500;
+  color: #5f5e5a;
+}
+
+.dark .post-title,
+.dark article.post :is(h2, h3, h4) {
+  color: #f5f4ef;
+}
+.dark article.post {
+  color: #d9d8d3;
+}
+.dark article.post :is(p, li, td) a {
+  color: #9ab8f0;
+  text-decoration-color: #4a5f8a;
+}
+.dark article.post blockquote,
+.dark article.post table,
+.dark article.post :is(th, td) {
+  border-color: #3a3a37;
+}
+.dark article.post th {
+  background: #242422;
+  color: #b9b8b2;
+}

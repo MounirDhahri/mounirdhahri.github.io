@@ -9,6 +9,9 @@ import PostNavigation from "@components/PostNavigation.astro";
 import TableOfContents from "@components/TableOfContents.astro";
 import Giscus from "@components/Giscus.astro";
 import Link from "@components/Link.astro";
+import SideToc from "@components/SideToc.astro";
+import "@fontsource-variable/source-serif-4";
+import HeadingLinks from "@components/HeadingLinks.astro";
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
@@ -57,6 +60,7 @@ const { Content, headings } = await render(post);
   description={post.data.description}
   canonical={post.data.crosspost?.url}
 >
+  <div class="md:px-8 xl:px-0">
   <Container>
     <div class="animate">
       <BackToPrevious href="/blog">Back to blog</BackToPrevious>
@@ -73,7 +77,7 @@ const { Content, headings } = await render(post);
           </div>
         )}        
       </div>
-      <h1 class="animate text-3xl font-semibold text-black dark:text-white">
+      <h1 class="post-title animate">
         {post.data.title}
       </h1>
       {
@@ -101,9 +105,16 @@ const { Content, headings } = await render(post);
         )
       }
     </div>
-    {headings.length > 0 && <TableOfContents headings={headings} />}
-    <article class="animate">
+    {
+      headings.length > 0 && (
+        <div class="md:hidden">
+          <TableOfContents headings={headings} />
+        </div>
+      )
+    }
+    <article class="post animate">
       <Content />
+      <HeadingLinks />
       <div class="mt-24">
         <PostNavigation prevPost={prevPost} nextPost={nextPost} />
       </div>
@@ -112,4 +123,6 @@ const { Content, headings } = await render(post);
       </div>
     </article>
   </Container>
+  </div>
+  {headings.length > 0 && <SideToc headings={headings} />}
 </Layout>

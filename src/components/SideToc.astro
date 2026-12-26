@@ -1,0 +1,72 @@
+---
+import type { MarkdownHeading } from "astro";
+
+type Props = { headings: MarkdownHeading[] };
+
+const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<nav
+  data-side-toc
+  aria-label="On this page"
+  class="group fixed left-1 top-1/2 z-40 hidden max-h-[70vh] -translate-y-1/2 overflow-y-auto rounded-lg border border-transparent py-2 pl-2 pr-3 hover:border-black/10 hover:bg-white hover:shadow-lg focus-within:border-black/10 focus-within:bg-white focus-within:shadow-lg md:block dark:hover:border-white/15 dark:hover:bg-neutral-900 dark:focus-within:border-white/15 dark:focus-within:bg-neutral-900"
+>
+  <ul>
+    {
+      items.map((heading) => (
+        <li>
+          <a
+            href={`#${heading.slug}`}
+            class="flex h-4 items-center gap-2 text-black/35 group-focus-within:h-auto group-focus-within:py-1 group-hover:h-auto group-hover:py-1 hover:text-black aria-[current]:text-black dark:text-white/35 dark:hover:text-white dark:aria-[current]:text-white"
+          >
+            <span
+              aria-hidden="true"
+              class:list={[
+                "h-0.5 shrink-0 rounded-full bg-current group-focus-within:hidden group-hover:hidden",
+                heading.depth === 3 ? "w-2" : "w-4",
+              ]}
+            />
+            <span
+              class:list={[
+                "sr-only text-sm group-focus-within:not-sr-only group-focus-within:w-56 group-hover:not-sr-only group-hover:w-56",
+                heading.depth === 3 && "pl-3",
+              ]}
+            >
+              {heading.text}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  let cleanup: (() => void) | undefined;
+
+  function highlightCurrentSection() {
+    cleanup?.();
+    const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-side-toc] a")];
+    if (!links.length) return;
+
+    const update = () => {
+      const passed = links.filter((link) => {
+        const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        return heading && heading.getBoundingClientRect().top < 120;
+      });
+      const current = passed.at(-1) ?? links[0];
+      links.forEach((link) =>
+        link === current
+          ? link.setAttribute("aria-current", "true")
+          : link.removeAttribute("aria-current"),
+      );
+    };
+
+    addEventListener("scroll", update, { passive: true });
+    update();
+    cleanup = () => removeEventListener("scroll", update);
+  }
+
+  highlightCurrentSection();
+  document.addEventListener("astro:after-swap", highlightCurrentSection);
+</script>

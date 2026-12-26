@@ -1,0 +1,70 @@
+<script>
+  function addHeadingLinks() {
+    document
+      .querySelectorAll<HTMLHeadingElement>("article :is(h2, h3, h4)[id]")
+      .forEach((heading) => {
+        if (heading.dataset.linked) return;
+        heading.dataset.linked = "true";
+
+        const anchor = document.createElement("a");
+        anchor.href = `#${heading.id}`;
+        anchor.className = "heading-link";
+        anchor.innerHTML =
+          '<svg aria-hidden="true" viewBox="0 0 24 24" width="0.75em" height="0.75em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>';
+        anchor.setAttribute("aria-label", `Copy link to ${heading.textContent}`);
+        const status = document.createElement("span");
+        status.className = "heading-link-status";
+        status.setAttribute("role", "status");
+
+        heading.addEventListener("click", async (event) => {
+          const link = (event.target as Element).closest("a");
+          if (link && link !== anchor) return;
+          if (!link && window.getSelection()?.toString()) return;
+          event.preventDefault();
+
+          const url = new URL(`#${heading.id}`, location.href).href;
+          history.replaceState(history.state, "", url);
+          try {
+            await navigator.clipboard.writeText(url);
+            status.textContent = "Link copied";
+          } catch {
+            status.textContent = "Copy it from the address bar";
+          }
+          setTimeout(() => (status.textContent = ""), 2000);
+        });
+
+        heading.append(anchor, status);
+      });
+  }
+
+  addHeadingLinks();
+  document.addEventListener("astro:after-swap", addHeadingLinks);
+</script>
+
+<style is:global>
+  article :is(h2, h3, h4)[id] {
+    cursor: pointer;
+    scroll-margin-top: 6rem;
+  }
+  article .heading-link {
+    margin-left: 0.4em;
+    display: inline-block;
+    text-decoration: none;
+    opacity: 0;
+  }
+  article :is(h2, h3, h4):hover .heading-link,
+  article .heading-link:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    article .heading-link {
+      opacity: 0.4;
+    }
+  }
+  article .heading-link-status {
+    margin-left: 0.5em;
+    font-size: 0.75rem;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+</style>
