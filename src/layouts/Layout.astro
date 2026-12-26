@@ -10,9 +10,10 @@ type Props = {
   title: string;
   description: string;
   canonical?: string;
+  image?: string;
 };
 
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, image } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,6 +23,7 @@ const { title, description, canonical } = Astro.props;
       title={`${title} | ${SITE.TITLE}`}
       description={description}
       canonical={canonical}
+      image={image}
     />
   </head>
   <body>
