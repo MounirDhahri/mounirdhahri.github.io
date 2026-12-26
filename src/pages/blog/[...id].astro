@@ -9,6 +9,7 @@ import PostNavigation from "@components/PostNavigation.astro";
 import TableOfContents from "@components/TableOfContents.astro";
 import Giscus from "@components/Giscus.astro";
 import Link from "@components/Link.astro";
+import ArrowCard from "@components/ArrowCard.astro";
 import SideToc from "@components/SideToc.astro";
 import ReadingProgress from "@components/ReadingProgress.astro";
 import "@fontsource-variable/source-serif-4";
@@ -54,11 +55,20 @@ const prevPost = getPrevPost();
 
 const post = Astro.props;
 const { Content, headings } = await render(post);
+
+// The two posts sharing the most tags; the newer one wins a tie.
+const shared = (other: CollectionEntry<"blog">) =>
+  other.data.tags?.filter((tag) => post.data.tags?.includes(tag)).length ?? 0;
+const related = posts
+  .filter((other) => other.id !== post.id && shared(other) > 0)
+  .sort((a, b) => shared(b) - shared(a))
+  .slice(0, 2);
 ---
 
 <Layout
   title={post.data.title}
   description={post.data.description}
+  image={`/og/${post.id}.png`}
   canonical={post.data.crosspost?.url}
 >
   <div class="md:px-8 xl:px-0">
@@ -116,6 +126,14 @@ const { Content, headings } = await render(post);
     <article class="post animate">
       <Content />
       <HeadingLinks />
+      {
+        related.length > 0 && (
+          <section class="not-prose mt-24 space-y-4" data-pagefind-ignore>
+            <p class="font-semibold">Related posts</p>
+            {related.map((entry) => <ArrowCard entry={entry} />)}
+          </section>
+        )
+      }
       <div class="mt-24">
         <PostNavigation prevPost={prevPost} nextPost={nextPost} />
       </div>
