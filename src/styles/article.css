@@ -91,10 +91,6 @@ article.post tbody tr:hover td:first-child {
   box-shadow: inset 4px 0 0 #3b82f6;
 }
 
-.photo-frame {
-  background: conic-gradient(from var(--frame-angle), #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf);
-  animation: frame-spin 6s linear infinite;
-}
 .frame-on-hover a::before {
   content: "";
   position: absolute;
@@ -139,7 +135,6 @@ article.post tbody tr:hover td:first-child {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .photo-frame,
   .continue-reading,
   .frame-on-hover a::before {
     animation: none !important;

@@ -1,4 +1,5 @@
 ---
+import "@fontsource-variable/source-serif-4";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import { SITE, HOME, SOCIALS } from "@consts";
@@ -33,19 +34,17 @@ const blog = (await getCollection("blog"))
   <Container>
     <aside>
       <div class="space-y-16">
-        <section class="flex flex-col-reverse items-start gap-8 rounded-2xl bg-black p-6 text-white/80 sm:flex-row sm:items-center sm:justify-between sm:p-10 dark:border dark:border-white/15">
-          <div class="space-y-4">
-            <h1 class="text-3xl font-semibold text-white">Hi, I'm Mounir.</h1>
-            <p>
+        <section class="grid gap-8 border-b border-black/10 pb-14 sm:grid-cols-[1fr_17rem] sm:items-end sm:gap-14 dark:border-white/15">
+          <div class="space-y-6">
+            <h1 class="post-title">Hi, I'm Mounir.</h1>
+            <p class="font-['Source_Serif_4_Variable',serif] text-xl leading-relaxed text-black sm:text-2xl sm:leading-relaxed dark:text-white">
               I'm from Tunisia and I work at Artsy. I started as a mobile engineer,
               went full stack, and these days no title quite fits. I like building
               things efficiently, helping others do the same, and moving between teams
               to wherever I'm useful.
             </p>
           </div>
-          <div class="photo-frame shrink-0 rounded-xl p-1">
-            <Image src={photo} alt="Mounir Dhahri" width={520} quality="max" class="size-40 rounded-md object-cover object-top sm:size-52" />
-          </div>
+          <Image src={photo} alt="Mounir Dhahri" width={560} quality="max" class="order-first aspect-[4/5] w-48 rounded-sm object-cover object-[60%_top] sm:order-none sm:w-full" />
         </section>
 
         <section class="animate space-y-6">
