@@ -13,31 +13,41 @@ const isGiscusConfigured = [
   PUBLIC_GISCUS_CATEGORY,
   PUBLIC_GISCUS_CATEGORY_ID,
 ].every(Boolean);
+
+const attributes = {
+  repo: PUBLIC_GISCUS_REPO,
+  repoId: PUBLIC_GISCUS_REPO_ID,
+  category: PUBLIC_GISCUS_CATEGORY,
+  categoryId: PUBLIC_GISCUS_CATEGORY_ID,
+  mapping: "pathname",
+  strict: "0",
+  reactionsEnabled: "1",
+  emitMetadata: "0",
+  inputPosition: "top",
+  lang: "en",
+  loading: "lazy",
+};
 ---
 
 {
   isGiscusConfigured && (
     <>
       <div class="giscus" />
+      {/* Built in script so the theme follows the site's toggle, not the system's. */}
       <script
         is:inline
         data-astro-rerun
-        src="https://giscus.app/client.js"
-        data-repo={PUBLIC_GISCUS_REPO}
-        data-repo-id={PUBLIC_GISCUS_REPO_ID}
-        data-category={PUBLIC_GISCUS_CATEGORY}
-        data-category-id={PUBLIC_GISCUS_CATEGORY_ID}
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="preferred_color_scheme"
-        data-lang="en"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async
-      />
+        define:vars={{ attributes }}
+      >
+        const script = document.createElement("script");
+        script.src = "https://giscus.app/client.js";
+        script.crossOrigin = "anonymous";
+        script.async = true;
+        Object.assign(script.dataset, attributes, {
+          theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
+        });
+        document.querySelector(".giscus").after(script);
+      </script>
     </>
   )
 }
