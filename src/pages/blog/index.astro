@@ -29,7 +29,7 @@ function opening(body = "") {
     <div>
       {
         posts.map((post) => (
-          <article class="animate space-y-4 py-12 [clip-path:inset(0_-100vmax)] even:bg-neutral-100 even:shadow-[0_0_0_100vmax_var(--color-neutral-100)] dark:even:bg-white/5 dark:even:shadow-[0_0_0_100vmax_rgb(255_255_255/0.05)]">
+          <article class="animate space-y-4 py-12 [clip-path:inset(0_-100vmax)] even:bg-black/4 even:shadow-[0_0_0_100vmax_rgb(0_0_0/0.04)] dark:even:bg-white/5 dark:even:shadow-[0_0_0_100vmax_rgb(255_255_255/0.05)]">
             <h2 class="post-title mt-0!" transition:name={`title-${post.id}`}>
               <a href={`/blog/${post.id}`} class="[font-family:inherit]! no-underline! hover:underline!">{post.data.title}</a>
             </h2>

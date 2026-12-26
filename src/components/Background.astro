@@ -1,0 +1,71 @@
+<div transition:persist="background" aria-hidden="true" class="dots">
+  <div class="dots-glow"></div>
+  <div class="dots-cover"></div>
+</div>
+
+<style>
+  .dots {
+    --page: #fff;
+    --text-half: 32rem;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: rgb(0 0 0 / 0.13);
+  }
+  :global(.dark) .dots {
+    --page: var(--color-neutral-900);
+    background: rgb(255 255 255 / 0.13);
+  }
+  /* Articles are wider because of the sidebar. */
+  :global(body:has([data-post-body])) .dots {
+    --text-half: 44rem;
+  }
+  .dots-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 70vmax;
+    height: 70vmax;
+    background: radial-gradient(circle, #2dd4bf, #3b82f6 30%, #8b5cf6 50%, transparent 70%);
+    opacity: 0.6;
+    animation: dots-drift 60s ease-in-out infinite alternate;
+  }
+  /* The page colour with holes in it, so only the dots show what is behind. */
+  .dots-cover {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 1px, var(--page) 1.5px) 0 0 / 28px 28px;
+  }
+  /* Fades the dots behind the text, where they would read as stray full stops. */
+  .dots::after {
+    --veil: color-mix(in srgb, var(--page) 85%, transparent);
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--veil) max(0px, 50% - var(--text-half)), var(--veil) min(100%, 50% + var(--text-half)), transparent);
+  }
+  @keyframes dots-drift {
+    from {
+      transform: translate(-30%, -20%);
+    }
+    50% {
+      transform: translate(55vw, 10vh);
+    }
+    to {
+      transform: translate(5vw, 45vh);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dots-glow {
+      animation: none;
+      transform: translate(45vw, 0);
+    }
+  }
+  @media print {
+    .dots {
+      display: none;
+    }
+  }
+</style>
