@@ -58,6 +58,7 @@
     @apply fixed left-0 right-0 top-0 z-50 py-6;
     @apply bg-white/75 dark:bg-neutral-900/75;
     @apply saturate-200 backdrop-blur-xs;
+    @apply shadow-sm dark:shadow-md dark:shadow-black/40;
   }
 
   main {
