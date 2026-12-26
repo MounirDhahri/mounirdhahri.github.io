@@ -1,0 +1,23 @@
+---
+import { GOATCOUNTER_CODE } from "@consts";
+---
+
+{
+  GOATCOUNTER_CODE && import.meta.env.PROD && (
+    <script
+      is:inline
+      async
+      data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`}
+      src="https://gc.zgo.at/count.js"
+    />
+  )
+}
+
+<script>
+  // count.js only sees the first load; count page changes made by the client router.
+  let first = true;
+  document.addEventListener("astro:page-load", () => {
+    if (!first) (window as any).goatcounter?.count({ path: location.pathname });
+    first = false;
+  });
+</script>
