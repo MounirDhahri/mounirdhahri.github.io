@@ -212,6 +212,9 @@ const { title, description, image } = Astro.props;
     } else {
       document.documentElement.classList.remove("dark");
     }
+    // astro-mermaid forces purple when this says "light". Without it, "neutral" applies.
+    if (dark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
 
     window.getComputedStyle(css).opacity;
     document.head.removeChild(css);

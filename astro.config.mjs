@@ -4,6 +4,7 @@ import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
 import expressiveCode from "astro-expressive-code";
 import rehypeExternalLinks from "rehype-external-links";
+import mermaid from "astro-mermaid";
 import { remarkCallouts } from "./src/lib/callouts";
 import { codeThemes } from "./src/lib/code-themes";
 
@@ -14,6 +15,7 @@ export default defineConfig({
   site,
   redirects: { "/crossposts": "/blog" },
   integrations: [
+    mermaid({ theme: "neutral", autoTheme: true, enableLog: false }),
     sitemap(),
     expressiveCode({
       themes: codeThemes,
