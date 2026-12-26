@@ -35,3 +35,6 @@ export const SOCIALS: Socials = [
     HREF: "https://x.com/mounirdhahri",
   },
 ];
+
+// The site code chosen at goatcounter.com. Empty means no visitor stats.
+export const GOATCOUNTER_CODE: string = "";

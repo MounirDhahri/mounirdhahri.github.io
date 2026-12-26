@@ -4,6 +4,7 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import Pagefind from "@components/PageFind.astro";
 import Lightbox from "@components/Lightbox.astro";
+import Analytics from "@components/Analytics.astro";
 import { SITE } from "@consts";
 
 type Props = {
@@ -40,5 +41,6 @@ const { title, description, canonical } = Astro.props;
     <Footer />
     <Pagefind />
     <Lightbox />
+    <Analytics />
   </body>
 </html>
