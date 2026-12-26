@@ -119,7 +119,7 @@ article.post th {
   animation: frame-spin 6s linear infinite;
 }
 .continue-reading {
-  border: 4px solid transparent;
+  border: 2px solid transparent;
   background:
     linear-gradient(#000, #000) padding-box,
     conic-gradient(from var(--frame-angle), #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf) border-box;
