@@ -2,8 +2,10 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
+import expressiveCode from "astro-expressive-code";
 import rehypeExternalLinks from "rehype-external-links";
 import { remarkCallouts } from "./src/lib/callouts";
+import { codeThemes } from "./src/lib/code-themes";
 
 const site = "https://mounirdhahri.github.io";
 
@@ -11,7 +13,23 @@ const site = "https://mounirdhahri.github.io";
 export default defineConfig({
   site,
   redirects: { "/crossposts": "/blog" },
-  integrations: [sitemap(), mdx()],
+  integrations: [
+    sitemap(),
+    expressiveCode({
+      themes: codeThemes,
+      themeCssSelector: (theme) => (theme.type === "dark" ? ".dark" : ":root:not(.dark)"),
+      useDarkModeMediaQuery: false,
+      styleOverrides: {
+        borderRadius: "0.375rem",
+        borderColor: "color-mix(in srgb, currentColor 18%, transparent)",
+        codeFontFamily: "var(--font-mono)",
+        codeFontSize: "0.875rem",
+        uiFontFamily: "var(--font-mono)",
+        frames: { shadowColor: "transparent" },
+      },
+    }),
+    mdx(),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
@@ -27,8 +45,5 @@ export default defineConfig({
         },
       ],
     ],
-    shikiConfig: {
-      theme: "css-variables",
-    },
   },
 });

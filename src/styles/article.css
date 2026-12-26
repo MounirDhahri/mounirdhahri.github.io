@@ -313,6 +313,9 @@ footer.site-footer #back-to-top:focus-visible {
     animation: none;
   }
 }
+.post .expressive-code {
+  margin-block: 1.75rem;
+}
 /* Nothing to see, but screen readers announce the new tab. */
 [data-post-body] a[target="_blank"]::after {
   content: "\200B" / " (opens in a new tab)";
