@@ -10,6 +10,7 @@ import TableOfContents from "@components/TableOfContents.astro";
 import Giscus from "@components/Giscus.astro";
 import Link from "@components/Link.astro";
 import SideToc from "@components/SideToc.astro";
+import ReadingProgress from "@components/ReadingProgress.astro";
 import "@fontsource-variable/source-serif-4";
 import HeadingLinks from "@components/HeadingLinks.astro";
 
@@ -124,5 +125,6 @@ const { Content, headings } = await render(post);
     </article>
   </Container>
   </div>
+  <ReadingProgress />
   {headings.length > 0 && <SideToc headings={headings} />}
 </Layout>
