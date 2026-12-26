@@ -1,0 +1,123 @@
+---
+type Props = { name: "home" | "blog" | "projects" | "uses" };
+const { name } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class:list={["nav-icon", `nav-icon-${name}`]}
+>
+  {name === "home" && (
+    <>
+      <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path class="moving" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+    </>
+  )}
+  {name === "blog" && (
+    <>
+      <path class="line" pathLength="1" d="M12 20h9" />
+      <path class="moving" d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />
+    </>
+  )}
+  {name === "projects" && (
+    <g class="moving">
+      <path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9" />
+      <path d="m18 15 4-4" />
+      <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" />
+    </g>
+  )}
+  {name === "uses" && (
+    <>
+      <rect x="4" y="4" width="16" height="12" rx="2" />
+      <path d="M2 20h20" />
+      <path d="m8 8 2 2-2 2" />
+      <path class="moving" d="M13 12h3" />
+    </>
+  )}
+</svg>
+
+<style>
+  .nav-icon {
+    display: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    overflow: visible;
+  }
+  @media (min-width: 640px) {
+    .nav-icon {
+      display: block;
+    }
+  }
+  .nav-icon-home .moving {
+    transform-origin: 9px 21px;
+  }
+  .nav-icon-projects .moving {
+    transform-origin: 4px 20px;
+  }
+  .line {
+    stroke-dasharray: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(:is(a:hover, a:focus-visible)) .nav-icon-home .moving {
+      animation: open-door 0.9s ease-in-out;
+    }
+    :global(:is(a:hover, a:focus-visible)) .nav-icon-blog .moving {
+      animation: write 0.8s ease-in-out;
+    }
+    :global(:is(a:hover, a:focus-visible)) .nav-icon-blog .line {
+      animation: draw-line 0.8s ease-in-out;
+    }
+    :global(:is(a:hover, a:focus-visible)) .nav-icon-projects .moving {
+      animation: hammer 0.9s ease-in-out;
+    }
+    :global(:is(a:hover, a:focus-visible)) .nav-icon-uses .moving {
+      animation: cursor 0.5s steps(1) 3;
+    }
+  }
+  @keyframes open-door {
+    40%,
+    60% {
+      transform: scaleX(0.35);
+    }
+  }
+  @keyframes write {
+    25% {
+      transform: translate(2px, -1px) rotate(-4deg);
+    }
+    50% {
+      transform: translate(1px, 1px) rotate(3deg);
+    }
+    75% {
+      transform: translate(3px, 0) rotate(-3deg);
+    }
+  }
+  @keyframes draw-line {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes hammer {
+    20%,
+    60% {
+      transform: rotate(-22deg);
+    }
+    38%,
+    78% {
+      transform: rotate(10deg);
+    }
+  }
+  @keyframes cursor {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>
