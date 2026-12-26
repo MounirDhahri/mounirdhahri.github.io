@@ -249,6 +249,15 @@ const { title, description, image } = Astro.props;
   document.addEventListener("click", (event) => {
     if (event.target.closest("a, button") && matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(10);
   });
+  // Tapping the page you're on scrolls up instead of loading it again, which blinks.
+  // Capture runs before Astro's own click handler, which then leaves the link alone.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || link.target || link.hash || link.href !== location.href) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, true);
   // Safari only shows :active styles when the page listens for touches.
   document.addEventListener("touchstart", () => {}, { passive: true });
 

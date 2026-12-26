@@ -13,8 +13,8 @@ import logoWhite from "../assets/logo-white.png";
     <div class="flex flex-wrap items-center justify-between gap-y-2">
       <Link href="/" underline={false}>
         <div class="flex items-center">
-          <Image src={logoBlack} alt="" height={72} class="h-9 w-auto dark:hidden" />
-          <Image src={logoWhite} alt="" height={72} class="hidden h-9 w-auto dark:block" />
+          <Image src={logoBlack} alt="" height={72} loading="eager" class="h-9 w-auto dark:hidden" />
+          <Image src={logoWhite} alt="" height={72} loading="eager" class="hidden h-9 w-auto dark:block" />
           <span class="sr-only">{SITE.TITLE}</span>
         </div>
       </Link>

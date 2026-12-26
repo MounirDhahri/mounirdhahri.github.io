@@ -69,7 +69,7 @@ const pill = "rounded-full border border-black/15 px-2 py-0.5 text-xs dark:borde
           apps.map((project) => (
             <a href={`https://github.com/artsy/${project.name.toLowerCase()}`} target="_blank" rel="noopener" class:list={[card, "gap-2"]}>
               {project.image && (
-                <Image src={project.image} quality="max" widths={[600, 1000, 1242]} sizes="(min-width: 640px) 500px, 100vw" alt={project.name === "Eigen" ? "The Artsy iOS app, from its App Store listing" : "The artsy.net home page"} class="mb-2 aspect-[4/3] w-full rounded-lg object-cover object-top" />
+                <Image loading="eager" src={project.image} quality="max" widths={[600, 1000, 1242]} sizes="(min-width: 640px) 500px, 100vw" alt={project.name === "Eigen" ? "The Artsy iOS app, from its App Store listing" : "The artsy.net home page"} class="mb-2 aspect-[4/3] w-full rounded-lg object-cover object-top" />
               )}
               <span class="flex items-center justify-between gap-2">
                 <span class="font-semibold text-black dark:text-white">{project.name}</span>

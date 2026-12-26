@@ -115,15 +115,20 @@ html.theme-reveal::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
-/* Browsers ignore taps on anything that is animating between pages, so on touch
-   screens only article titles animate. */
+/* Touch screens switch pages at once: the fades and flying titles look jumpy there,
+   and browsers ignore taps on whatever is still moving. */
 @media (pointer: coarse) {
   html:not(.theme-reveal),
-  html:not(.theme-reveal) :is(header, .dots) {
+  html:not(.theme-reveal) * {
     view-transition-name: none !important;
   }
   html:not(.theme-reveal)::view-transition {
     pointer-events: none;
+  }
+  .animate {
+    translate: none;
+    opacity: 1;
+    transition: none;
   }
 }
 
