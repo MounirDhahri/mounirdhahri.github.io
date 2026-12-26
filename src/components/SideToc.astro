@@ -9,7 +9,7 @@ const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
 <nav
   data-side-toc
   aria-label="On this page"
-  class="group fixed left-1 top-1/2 z-40 hidden max-h-[70vh] -translate-y-1/2 overflow-y-auto rounded-lg border border-transparent py-2 pl-2 pr-3 hover:border-black/10 hover:bg-white hover:shadow-lg focus-within:border-black/10 focus-within:bg-white focus-within:shadow-lg md:block dark:hover:border-white/15 dark:hover:bg-neutral-900 dark:focus-within:border-white/15 dark:focus-within:bg-neutral-900"
+  class="group fixed left-1 top-1/2 z-40 hidden max-h-[70vh] -translate-y-1/2 overflow-y-auto rounded-lg border border-transparent py-2 pl-2 pr-3 hover:border-black/10 hover:bg-white hover:shadow-lg focus-within:border-black/10 focus-within:bg-white focus-within:shadow-lg md:block xl:hidden dark:hover:border-white/15 dark:hover:bg-neutral-900 dark:focus-within:border-white/15 dark:focus-within:bg-neutral-900"
 >
   <ul>
     {
@@ -46,20 +46,25 @@ const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
 
   function highlightCurrentSection() {
     cleanup?.();
-    const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-side-toc] a")];
-    if (!links.length) return;
+    // The same map is drawn twice, for narrow and wide screens.
+    const maps = [...document.querySelectorAll("[data-side-toc]")].map((nav) => [
+      ...nav.querySelectorAll<HTMLAnchorElement>("a"),
+    ]);
+    if (!maps.length) return;
 
     const update = () => {
-      const passed = links.filter((link) => {
-        const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-        return heading && heading.getBoundingClientRect().top < 120;
-      });
-      const current = passed.at(-1) ?? links[0];
-      links.forEach((link) =>
-        link === current
-          ? link.setAttribute("aria-current", "true")
-          : link.removeAttribute("aria-current"),
-      );
+      for (const links of maps) {
+        const passed = links.filter((link) => {
+          const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+          return heading && heading.getBoundingClientRect().top < 120;
+        });
+        const current = passed.at(-1) ?? links[0];
+        links.forEach((link) =>
+          link === current
+            ? link.setAttribute("aria-current", "true")
+            : link.removeAttribute("aria-current"),
+        );
+      }
     };
 
     addEventListener("scroll", update, { passive: true });

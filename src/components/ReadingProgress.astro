@@ -3,11 +3,19 @@
 <script>
   function update() {
     const bar = document.getElementById("reading-progress");
-    const article = document.querySelector("article.post");
+    const article = document.querySelector("[data-post-body]");
     if (!bar || !article) return;
     const { top, height } = article.getBoundingClientRect();
+    const header = document.querySelector(".post-header");
+    const sidebar = document.querySelector("[data-article-sidebar]");
+    if (header && sidebar) sidebar.toggleAttribute("data-stuck", header.getBoundingClientRect().bottom < 112);
     const read = -top / Math.max(height - innerHeight, 1);
-    bar.style.scale = `${Math.min(Math.max(read, 0), 1)} 1`;
+    const share = Math.min(Math.max(read, 0), 1);
+    bar.style.scale = `${share} 1`;
+    const sideBar = document.querySelector<HTMLElement>("[data-read-bar]");
+    const sideText = document.querySelector("[data-read-percent]");
+    if (sideBar) sideBar.style.width = `${share * 100}%`;
+    if (sideText) sideText.textContent = `${Math.round(share * 100)}%`;
   }
 
   addEventListener("scroll", update, { passive: true });
