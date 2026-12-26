@@ -183,29 +183,33 @@ footer.site-footer::before {
     background-position: -200% 0;
   }
 }
-/* Plain icons like the header's search, with its underline for the active theme. */
-footer.site-footer button[id$="theme-button"] {
-  position: relative;
-  border: 0;
-  background: none;
-  color: rgb(255 255 255 / 0.6);
-  transition: color 0.3s;
+.theme-switch {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.07);
 }
-footer.site-footer button[id$="theme-button"]:hover,
-footer.site-footer button[id$="theme-button"]:focus-visible,
-footer.site-footer button[id$="theme-button"][class~="bg-black/5"] {
+.theme-switch .theme-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  color: rgb(255 255 255 / 0.6);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.theme-switch .theme-option:hover,
+.theme-switch .theme-option:focus-visible {
   color: #fff;
 }
-footer.site-footer button[id$="theme-button"][class~="bg-black/5"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0.5rem 0;
-  height: 2px;
-  background: currentColor;
-}
-footer.site-footer button[id$="theme-button"] svg {
-  stroke: currentColor;
-  stroke-width: 2;
+.theme-switch .theme-option[class~="bg-black/5"] {
+  background: #fff;
+  color: #000;
 }
 /* The back to top button sits above the footer, on the page. */
 footer.site-footer div.absolute {
