@@ -45,6 +45,7 @@
     // Once per article, however often the reader scrolls back to the end.
     if (shown === 1 && !celebrated) {
       celebrated = true;
+      document.dispatchEvent(new Event("read-to-end"));
       confetti();
     }
     frame = shown === target ? 0 : requestAnimationFrame(step);
