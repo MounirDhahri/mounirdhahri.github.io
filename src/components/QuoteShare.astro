@@ -1,0 +1,124 @@
+<button
+  type="button"
+  id="quote-share"
+  hidden
+  class="absolute z-50 rounded-md bg-black px-3 py-1.5 text-sm font-medium text-white shadow-lg dark:bg-white dark:text-black"
+>
+  Copy link to quote
+</button>
+
+<script>
+  const LABEL = "Copy link to quote";
+  const button = () => document.getElementById("quote-share") as HTMLButtonElement | null;
+  const clean = (text: string) => text.replace(/\s+/g, " ").trim();
+  // A bare "-" has a meaning of its own in a text fragment.
+  const encode = (text: string) => encodeURIComponent(text).replace(/-/g, "%2D");
+  const block = (node: Node) =>
+    (node instanceof Element ? node : node.parentElement)?.closest("p, li, td, th, h2, h3, h4, blockquote, figcaption");
+
+  let timer = 0;
+  let link = "";
+
+  // Browsers only match whole words, so a half-selected word is completed.
+  function wholeWords(range: Range) {
+    const whole = range.cloneRange();
+    const letter = /[\p{L}\p{N}_'’]/u;
+    const { startContainer: start, endContainer: end } = whole;
+    if (start instanceof Text) {
+      let i = whole.startOffset;
+      if (letter.test(start.data[i] ?? "")) while (i > 0 && letter.test(start.data[i - 1])) i--;
+      whole.setStart(start, i);
+    }
+    if (end instanceof Text) {
+      let i = whole.endOffset;
+      if (letter.test(end.data[i - 1] ?? "")) while (i < end.length && letter.test(end.data[i])) i++;
+      whole.setEnd(end, i);
+    }
+    return whole;
+  }
+
+  function quoteLink(range: Range) {
+    const whole = wholeWords(range);
+    const text = clean(whole.toString());
+    const words = text.split(" ");
+    if (words.length < 3) return "";
+
+    let fragment = encode(text);
+    const first = block(whole.startContainer);
+    const last = block(whole.endContainer);
+    if (first !== last || text.length > 200) {
+      // An exact match cannot cross paragraphs, so long quotes give their first and last words.
+      const head = document.createRange();
+      head.setStart(whole.startContainer, whole.startOffset);
+      const tail = document.createRange();
+      if (first !== last && first && last) {
+        head.setEnd(first, first.childNodes.length);
+        tail.setStart(last, 0);
+        tail.setEnd(whole.endContainer, whole.endOffset);
+      } else {
+        head.setEnd(whole.endContainer, whole.endOffset);
+        tail.setStart(whole.startContainer, whole.startOffset);
+        tail.setEnd(whole.endContainer, whole.endOffset);
+      }
+      const opening = clean(head.toString()).split(" ").slice(0, 6).join(" ");
+      const closing = clean(tail.toString()).split(" ").slice(-6).join(" ");
+      if (!opening || !closing) return "";
+      fragment = `${encode(opening)},${encode(closing)}`;
+    }
+    return `${location.origin}${location.pathname}#:~:text=${fragment}`;
+  }
+
+  function place() {
+    const share = button();
+    if (!share) return;
+    share.hidden = true;
+
+    const selection = getSelection();
+    const body = document.querySelector("[data-post-body]");
+    if (!body || !selection?.rangeCount || selection.isCollapsed) return;
+    const range = selection.getRangeAt(0);
+    const parent = range.commonAncestorContainer;
+    if (!body.contains(parent)) return;
+    if ((parent instanceof Element ? parent : parent.parentElement)?.closest("pre")) return;
+
+    link = quoteLink(range);
+    if (!link) return;
+    share.textContent = LABEL;
+    share.hidden = false;
+    const box = range.getBoundingClientRect();
+    const left = box.left + box.width / 2 - share.offsetWidth / 2;
+    share.style.left = `${Math.min(Math.max(left, 8), document.documentElement.clientWidth - share.offsetWidth - 8)}px`;
+    // Below the text, clear of the phone's own selection menu.
+    share.style.top = `${box.bottom + scrollY + 10}px`;
+  }
+
+  document.addEventListener("selectionchange", () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(place, 250);
+  });
+  // Pressing the button must not clear the selection it is about.
+  document.addEventListener("pointerdown", (event) => {
+    if ((event.target as Element).closest("#quote-share")) event.preventDefault();
+  });
+  document.addEventListener("mousedown", (event) => {
+    if ((event.target as Element).closest("#quote-share")) event.preventDefault();
+  });
+  document.addEventListener("click", async (event) => {
+    const share = (event.target as Element).closest<HTMLButtonElement>("#quote-share");
+    if (!share) return;
+    try {
+      await navigator.clipboard.writeText(link);
+      share.textContent = "Link copied";
+    } catch {
+      share.textContent = "Could not copy";
+    }
+    setTimeout(() => (share.hidden = true), 1500);
+  });
+</script>
+
+<style is:global>
+  ::target-text {
+    background: rgb(59 130 246 / 0.28);
+    color: inherit;
+  }
+</style>
