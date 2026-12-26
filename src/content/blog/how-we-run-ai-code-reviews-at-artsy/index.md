@@ -1,4 +1,5 @@
 ---
+series: "Working with AI at Artsy"
 title: "How We Run AI Code Reviews at Artsy, and How We Keep Improving Them"
 description: "How Artsy rolls out changes to its AI code reviewer as experiments, tracks whether they help, and what we kept or dropped."
 date: 2026-12-23
