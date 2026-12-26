@@ -13,6 +13,7 @@ import ReadingProgress from "@components/ReadingProgress.astro";
 import "@fontsource-variable/source-serif-4";
 import HeadingLinks from "@components/HeadingLinks.astro";
 import Share from "@components/Share.astro";
+import QuoteShare from "@components/QuoteShare.astro";
 import ArticleSidebar from "@components/ArticleSidebar.astro";
 import PostMeta from "@components/PostMeta.astro";
 
@@ -164,6 +165,7 @@ const related = posts
   </Container>
   </div>
   </div>
+  <QuoteShare />
   <ReadingProgress />
   {headings.length > 0 && <SideToc headings={headings} />}
 </Layout>
