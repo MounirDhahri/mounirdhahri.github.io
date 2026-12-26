@@ -20,4 +20,26 @@ import { GOATCOUNTER_CODE } from "@consts";
     if (!first) (window as any).goatcounter?.count({ path: location.pathname });
     first = false;
   });
+
+  // What readers do, sent as GoatCounter events: no cookies, and only the names below.
+  const track = (name: string) => (window as any).goatcounter?.count?.({ path: name, title: name, event: true });
+
+  const CLICKS: [selector: string, name: string][] = [
+    ['a[href^="https://x.com/intent/"]', "share/x"],
+    ['a[href^="https://www.linkedin.com/sharing/"]', "share/linkedin"],
+    ['a[href^="mailto:?subject="]', "share/email"],
+    ["[data-copy-url]", "share/copy-url"],
+    ["[data-copy-markdown]", "share/copy-markdown"],
+    ["#quote-share", "share/quote"],
+    ['a[href*="/edit/gh-pages/"]', "suggest-a-fix"],
+    ['footer a[href^="https://github.com/"]', "connect/github"],
+    ['footer a[href^="https://www.linkedin.com/in/"]', "connect/linkedin"],
+    ['footer a[href^="https://x.com/"]', "connect/x"],
+  ];
+
+  document.addEventListener("click", (event) => {
+    const match = CLICKS.find(([selector]) => (event.target as Element).closest(selector));
+    if (match) track(match[1]);
+  });
+  document.addEventListener("read-to-end", () => track(`read-to-end${location.pathname.replace(/^\/blog|\/$/g, "")}`));
 </script>
