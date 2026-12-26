@@ -320,3 +320,7 @@ footer.site-footer #back-to-top:focus-visible {
 [data-post-body] a[target="_blank"]::after {
   content: "\200B" / " (opens in a new tab)";
 }
+.post lite-youtube {
+  max-width: 100%;
+  border-radius: 0.375rem;
+}
