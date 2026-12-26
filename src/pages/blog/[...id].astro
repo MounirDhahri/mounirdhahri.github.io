@@ -11,6 +11,7 @@ import Giscus from "@components/Giscus.astro";
 import Link from "@components/Link.astro";
 import ArrowCard from "@components/ArrowCard.astro";
 import SideToc from "@components/SideToc.astro";
+import ReadingProgress from "@components/ReadingProgress.astro";
 import "@fontsource-variable/source-serif-4";
 import HeadingLinks from "@components/HeadingLinks.astro";
 
@@ -142,5 +143,6 @@ const related = posts
     </article>
   </Container>
   </div>
+  <ReadingProgress />
   {headings.length > 0 && <SideToc headings={headings} />}
 </Layout>

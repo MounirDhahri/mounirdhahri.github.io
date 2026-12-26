@@ -1,0 +1,17 @@
+<div id="reading-progress" aria-hidden="true" class="fixed left-0 top-0 z-[60] h-0.5 w-full origin-left scale-x-0 bg-black dark:bg-white"></div>
+
+<script>
+  function update() {
+    const bar = document.getElementById("reading-progress");
+    const article = document.querySelector("article.post");
+    if (!bar || !article) return;
+    const { top, height } = article.getBoundingClientRect();
+    const read = -top / Math.max(height - innerHeight, 1);
+    bar.style.scale = `${Math.min(Math.max(read, 0), 1)} 1`;
+  }
+
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  document.addEventListener("astro:after-swap", update);
+  update();
+</script>
