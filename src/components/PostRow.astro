@@ -14,7 +14,7 @@ const { entry } = Astro.props;
   href={`/blog/${entry.id}`}
   class="group relative grid gap-x-6 gap-y-1 rounded-xl px-2.5 py-6 sm:grid-cols-[6.5rem_1fr_auto]"
 >
-  <div class="text-sm opacity-60 sm:pt-1.5">
+  <div class="text-sm opacity-80 sm:pt-1.5">
     <time datetime={entry.data.date.toISOString()}>
       {entry.data.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
     </time>
@@ -24,7 +24,7 @@ const { entry } = Astro.props;
       {entry.data.title}
     </h3>
     <p class="leading-relaxed">{entry.data.description}</p>
-    <p class="text-xs opacity-60">
+    <p class="text-xs opacity-80">
       {entry.body && readingTime(entry.body)}
       {entry.data.crosspost && <> &bull; crosspost</>}
     </p>
