@@ -245,6 +245,13 @@ const { title, description, image } = Astro.props;
     }
   };
 
+  // A short buzz on Android. iPhones don't let websites vibrate.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("a, button") && matchMedia("(pointer: coarse)").matches) navigator.vibrate?.(10);
+  });
+  // Safari only shows :active styles when the page listens for touches.
+  document.addEventListener("touchstart", () => {}, { passive: true });
+
   document.addEventListener("DOMContentLoaded", () => init());
   document.addEventListener("astro:after-swap", () => init());
   preloadTheme();
