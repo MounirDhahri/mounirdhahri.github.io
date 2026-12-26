@@ -91,17 +91,6 @@ article.post tbody tr:hover td:first-child {
   box-shadow: inset 4px 0 0 #3b82f6;
 }
 
-/* Black title panel with the same moving frame as the home photo. */
-.post-hero {
-  padding: clamp(1.25rem, 4vw, 2.5rem);
-  border: 4px solid transparent;
-  border-radius: 1rem;
-  background:
-    linear-gradient(#000, #000) padding-box,
-    conic-gradient(from var(--frame-angle), #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf) border-box;
-  color: rgb(255 255 255 / 0.8);
-  animation: frame-spin 6s linear infinite;
-}
 .photo-frame {
   background: conic-gradient(from var(--frame-angle), #2dd4bf, #3b82f6, #8b5cf6, #2dd4bf);
   animation: frame-spin 6s linear infinite;
@@ -150,26 +139,12 @@ article.post tbody tr:hover td:first-child {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .post-hero,
   .photo-frame,
   .continue-reading,
   .frame-on-hover a::before {
     animation: none !important;
   }
 }
-.post-hero .post-title,
-.dark .post-hero .post-title {
-  color: #fff;
-}
-.post-hero a,
-.post-hero a:hover {
-  color: #fff;
-  border-color: rgb(255 255 255 / 0.3);
-}
-.post-hero a:hover {
-  background: rgb(255 255 255 / 0.12);
-}
-
 /* Black footer with the moving frame colours along its top edge. */
 footer.site-footer {
   position: relative;

@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "@components/FormattedDate.astro";
+import { SITE } from "@consts";
+import { readingTime } from "@lib/utils";
+
+// The article page hides the reading time on wide screens, where its sidebar shows it.
+type Props = { post: CollectionEntry<"blog">; timeClass?: string };
+const { post, timeClass } = Astro.props;
+
+const label = "font-mono text-xs uppercase tracking-widest opacity-50";
+const value = "flex gap-2 text-black before:opacity-40 before:content-['└'] dark:text-white";
+---
+
+<dl class="not-prose grid grid-cols-2 gap-6 pt-2 sm:grid-cols-3">
+  <div class="space-y-2">
+    <dt class={label}>Author</dt>
+    <dd class={value}>{SITE.TITLE}</dd>
+  </div>
+  {
+    post.data.tags && post.data.tags.length > 0 && (
+      <div class="space-y-2">
+        <dt class={label}>Tags</dt>
+        <dd class={value}>
+          <span class="flex flex-wrap gap-x-3">
+            {post.data.tags.map((tag) => (
+              <a href={`/tags/${tag}`} class="underline-offset-4 hover:underline">{tag}</a>
+            ))}
+          </span>
+        </dd>
+      </div>
+    )
+  }
+  <div class="space-y-2">
+    <dt class={label}>Published</dt>
+    <dd class={value}>
+      <span>
+        <FormattedDate date={post.data.date} />
+        <span class:list={["block text-sm opacity-60", timeClass]}>
+          {post.body && readingTime(post.body)}
+        </span>
+      </span>
+    </dd>
+  </div>
+</dl>
