@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { readingTime } from "@lib/utils";
+import "@fontsource-variable/source-serif-4";
+
+type Props = {
+  entry: CollectionEntry<"blog">;
+};
+
+const { entry } = Astro.props;
+---
+
+<a
+  href={`/blog/${entry.id}`}
+  class="group relative grid gap-x-6 gap-y-1 rounded-xl px-2.5 py-6 sm:grid-cols-[6.5rem_1fr_auto]"
+>
+  <div class="text-sm opacity-60 sm:pt-1.5">
+    <time datetime={entry.data.date.toISOString()}>
+      {entry.data.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+    </time>
+  </div>
+  <div class="space-y-2">
+    <h3 class="font-['Source_Serif_4_Variable',serif] text-xl leading-snug text-black sm:text-2xl dark:text-white" transition:name={`title-${entry.id}`}>
+      {entry.data.title}
+    </h3>
+    <p class="leading-relaxed">{entry.data.description}</p>
+    <p class="text-xs opacity-60">
+      {entry.body && readingTime(entry.body)}
+      {entry.data.crosspost && <> &bull; crosspost</>}
+    </p>
+  </div>
+  <span aria-hidden="true" class="hidden self-center text-xl opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none sm:block">
+    &rarr;
+  </span>
+</a>
