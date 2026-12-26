@@ -15,7 +15,11 @@ Pushing to `gh-pages` deploys the live site through `.github/workflows/deploy.ym
 - Each post is a folder: `src/content/blog/<slug>/index.md` (or `.mdx`), with its images next to it, linked as `./image.png`. The folder name is the URL.
 - For a callout, start a quote with `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` on its own line. A quote without one stays a plain quote.
 - To embed a video or a post from X, name the file `index.mdx`, add `import { YouTube, Tweet } from "astro-embed";` below the front matter, then use `<YouTube id="…" />` or `<Tweet id="…" />` with the link.
+- For a diagram, use a ` ```mermaid ` code block. Describe what it shows in the text around it, since the drawing has no alt text.
+- Links to other sites open in a new tab on their own. Write them as normal Markdown links.
+- Code blocks use Expressive Code. Add a file name with ` ```ts title="app.ts" `, mark lines with `{2-3}`, or show a diff with `ins={2} del={1}`.
 - Frontmatter follows the schema in `src/content.config.ts`: `title`, `description`, `date`, optional `tags`, `draft`, `crosspost`.
+- Icons are SVG files in `src/icons/`, used as `<Icon name="github" />` from `astro-icon/components`.
 - Site title, descriptions and social links live in `src/consts.ts`.
 - Keep the author's wording. Fix only what breaks the build or the layout, and ask before any other edit.
 
