@@ -8,7 +8,7 @@ import { readingTime } from "@lib/utils";
 type Props = { post: CollectionEntry<"blog">; timeClass?: string };
 const { post, timeClass } = Astro.props;
 
-const label = "font-mono text-xs uppercase tracking-widest opacity-50";
+const label = "font-mono text-xs uppercase tracking-widest opacity-80";
 const value = "flex gap-2 text-black before:opacity-40 before:content-['└'] dark:text-white";
 ---
 
@@ -36,7 +36,7 @@ const value = "flex gap-2 text-black before:opacity-40 before:content-['└'] da
     <dd class={value}>
       <span>
         <FormattedDate date={post.data.date} />
-        <span class:list={["block text-sm opacity-60", timeClass]}>
+        <span class:list={["block text-sm opacity-80", timeClass]}>
           {post.body && readingTime(post.body)}
         </span>
       </span>
