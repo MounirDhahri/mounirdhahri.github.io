@@ -1,4 +1,5 @@
 ---
+series: "Working with AI at Artsy"
 title: "Going All In on AI Agents for Five Weeks: What I Learned"
 description: "What I learned shipping City Guide in five weeks with AI coding agents: tech plans, prototypes, QA, MCP and owning code you didn't write."
 date: 2026-10-25

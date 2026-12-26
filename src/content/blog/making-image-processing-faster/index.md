@@ -1,4 +1,5 @@
 ---
+series: "Working with AI at Artsy"
 title: "Making Image Processing Faster: Compounding Small Wins with AI"
 description: "How a quality harness and small, reviewed changes made Artsy's image processing service about three times more efficient."
 date: 2026-12-21

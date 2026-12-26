@@ -13,6 +13,7 @@ import SideToc from "@components/SideToc.astro";
 import ReadingProgress from "@components/ReadingProgress.astro";
 import "@fontsource-variable/source-serif-4";
 import HeadingLinks from "@components/HeadingLinks.astro";
+import CopyMarkdown from "@components/CopyMarkdown.astro";
 
 export async function getStaticPaths() {
   const posts = (await getCollection("blog"))
@@ -53,6 +54,10 @@ const nextPost = getNextPost();
 const prevPost = getPrevPost();
 
 const post = Astro.props;
+// Oldest first, so the numbers follow the order they were written in.
+const series = post.data.series
+  ? posts.filter((other) => other.data.series === post.data.series).reverse()
+  : [];
 const { Content, headings } = await render(post);
 
 // The two posts sharing the most tags; the newer one wins a tie.
@@ -120,7 +125,30 @@ const related = posts
           </p>
         )
       }
+      <div class="animate pt-2">
+        <CopyMarkdown id={post.id} />
+      </div>
     </div>
+    {
+      series.length > 1 && (
+        <nav aria-label="Series" class="animate mb-10 rounded-xl border border-black/10 p-5 text-sm dark:border-white/15">
+          <p class="font-semibold text-black dark:text-white">
+            {post.data.series} &bull; part {series.findIndex((other) => other.id === post.id) + 1} of {series.length}
+          </p>
+          <ol class="mt-2 list-decimal space-y-1 pl-5">
+            {series.map((other) => (
+              <li>
+                {other.id === post.id ? (
+                  <span aria-current="page" class="text-black dark:text-white">{other.data.title}</span>
+                ) : (
+                  <a href={`/blog/${other.id}`} class="underline underline-offset-4">{other.data.title}</a>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
     {
       headings.length > 0 && (
         <div class="md:hidden">
