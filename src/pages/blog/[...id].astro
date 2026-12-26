@@ -143,6 +143,15 @@ const related = posts
         <Content />
       </div>
       <HeadingLinks />
+      <p data-touch class="not-prose mt-12 text-sm">
+        Spotted a typo or something that's off?{" "}
+        <a
+          href={`https://github.com/MounirDhahri/mounirdhahri.github.io/edit/gh-pages/${post.filePath}`}
+          target="_blank"
+          rel="noopener"
+          class="underline underline-offset-4 hover:text-black dark:hover:text-white"
+        >Send me a fix on GitHub</a>.
+      </p>
       <div class="not-prose mt-16 space-y-3 xl:hidden">
         <p class="font-semibold">Share</p>
         <Share id={post.id} title={post.data.title} variant="row" />
