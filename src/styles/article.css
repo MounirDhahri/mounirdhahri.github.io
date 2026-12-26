@@ -84,6 +84,13 @@ article.post th {
   color: #b9b8b2;
 }
 
+article.post tbody tr:hover td {
+  background: rgb(59 130 246 / 0.14);
+}
+article.post tbody tr:hover td:first-child {
+  box-shadow: inset 4px 0 0 #3b82f6;
+}
+
 /* Black title panel with the same moving frame as the home photo. */
 .post-hero {
   padding: clamp(1.25rem, 4vw, 2.5rem);

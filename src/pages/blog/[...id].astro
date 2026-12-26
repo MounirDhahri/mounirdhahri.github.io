@@ -4,7 +4,6 @@ import Layout from "@layouts/Layout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
 import { readingTime } from "@lib/utils";
-import BackToPrevious from "@components/BackToPrevious.astro";
 import PostNavigation from "@components/PostNavigation.astro";
 import TableOfContents from "@components/TableOfContents.astro";
 import Giscus from "@components/Giscus.astro";
@@ -73,9 +72,15 @@ const related = posts
 >
   <div class="md:px-8 xl:px-0">
   <Container>
-    <div class="animate">
-      <BackToPrevious href="/blog">Back to blog</BackToPrevious>
-    </div>
+    <nav aria-label="Breadcrumb" class="animate text-sm">
+      <ol class="flex items-center gap-2 whitespace-nowrap">
+        <li><a href="/" class="transition-colors hover:text-black dark:hover:text-white">Home</a></li>
+        <li aria-hidden="true" class="opacity-40">/</li>
+        <li><a href="/blog" class="transition-colors hover:text-black dark:hover:text-white">Blog</a></li>
+        <li aria-hidden="true" class="opacity-40">/</li>
+        <li aria-current="page" class="truncate text-black dark:text-white">{post.data.title}</li>
+      </ol>
+    </nav>
     <div class="post-hero my-10 space-y-2">
       <div class="animate flex items-center gap-1.5">
         <div class="font-base text-sm">
