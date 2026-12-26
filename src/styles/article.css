@@ -313,3 +313,7 @@ footer.site-footer #back-to-top:focus-visible {
     animation: none;
   }
 }
+/* Nothing to see, but screen readers announce the new tab. */
+[data-post-body] a[target="_blank"]::after {
+  content: "\200B" / " (opens in a new tab)";
+}

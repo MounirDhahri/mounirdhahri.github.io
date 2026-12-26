@@ -14,6 +14,7 @@ Pushing to `gh-pages` deploys the live site through `.github/workflows/deploy.ym
 
 - Each post is a folder: `src/content/blog/<slug>/index.md` (or `.mdx`), with its images next to it, linked as `./image.png`. The folder name is the URL.
 - For a callout, start a quote with `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` on its own line. A quote without one stays a plain quote.
+- Links to other sites open in a new tab on their own. Write them as normal Markdown links.
 - Frontmatter follows the schema in `src/content.config.ts`: `title`, `description`, `date`, optional `tags`, `draft`, `crosspost`.
 - Site title, descriptions and social links live in `src/consts.ts`.
 - Keep the author's wording. Fix only what breaks the build or the layout, and ask before any other edit.
