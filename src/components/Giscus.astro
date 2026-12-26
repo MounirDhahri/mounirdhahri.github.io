@@ -1,9 +1,10 @@
 ---
+// These are public identifiers, not secrets. The environment can override them.
 const {
-  PUBLIC_GISCUS_REPO,
-  PUBLIC_GISCUS_REPO_ID,
-  PUBLIC_GISCUS_CATEGORY,
-  PUBLIC_GISCUS_CATEGORY_ID,
+  PUBLIC_GISCUS_REPO = "MounirDhahri/mounirdhahri.github.io",
+  PUBLIC_GISCUS_REPO_ID = "MDEwOlJlcG9zaXRvcnk3MjA0NzA0Mw==",
+  PUBLIC_GISCUS_CATEGORY = "Announcements",
+  PUBLIC_GISCUS_CATEGORY_ID = "DIC_kwDOBEtZw84DOakZ",
 } = import.meta.env;
 
 const isGiscusConfigured = [
