@@ -36,13 +36,31 @@ const rows: Row[] = [
     name: "Shell",
     tools: [["zsh with Oh My Zsh", "zsh", "https://ohmyz.sh"], ["git", "git", "https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/git"], ["zsh-autosuggestions", "", "https://github.com/zsh-users/zsh-autosuggestions"], ["yarn", "yarn", "https://yarnpkg.com"], ["nvm", "nvm", "https://github.com/nvm-sh/nvm"]],
   },
-  { name: "Reviewing code", tools: [["Jasper", "jasper", "https://jasperapp.io"]] },
+  {
+    name: "Command line",
+    tools: [["fzf", "", "https://github.com/junegunn/fzf"], ["bat", "", "https://github.com/sharkdp/bat"], ["autojump", "", "https://github.com/wting/autojump"], ["thefuck", "", "https://github.com/nvbn/thefuck"], ["mise", "", "https://mise.jdx.dev"], ["chezmoi", "", "https://www.chezmoi.io"]],
+    text: "chezmoi keeps my dotfiles in sync.",
+  },
+  {
+    name: "Reviewing code",
+    tools: [["Jasper", "jasper", "https://jasperapp.io"], ["Codiff", "codiff", "https://codiff.dev"], ["Gitify", "gitify", "https://gitify.io"]],
+    text: "Codiff shows me the diff locally, and Gitify puts GitHub notifications in the menu bar.",
+  },
+  {
+    name: "APIs and network",
+    tools: [["Insomnia", "insomnia", "https://insomnia.rest"], ["Proxyman", "proxyman", "https://proxyman.com"]],
+    text: "Insomnia sends requests, and Proxyman shows what an app is sending.",
+  },
   { name: "Diagrams", tools: [["Excalidraw", "excalidraw", "https://excalidraw.com"]] },
   { name: "Notes", tools: [["Obsidian", "obsidian", "https://obsidian.md"]] },
   {
     name: "On the Mac",
-    tools: [["Raycast", "raycast", "https://www.raycast.com"], ["FluidVoice", "fluidvoice", "https://github.com/altic-dev/FluidVoice"], ["MiniSim", "minisim", "https://github.com/okwasniewski/MiniSim"]],
-    text: "Raycast is my launcher, FluidVoice takes dictation and MiniSim starts simulators and emulators.",
+    tools: [["Raycast", "raycast", "https://www.raycast.com"], ["FluidVoice", "fluidvoice", "https://github.com/altic-dev/FluidVoice"], ["MiniSim", "minisim", "https://github.com/okwasniewski/MiniSim"], ["Amphetamine", "amphetamine", "https://apps.apple.com/app/amphetamine/id937984704"]],
+    text: "Raycast is my launcher, FluidVoice takes dictation, MiniSim starts simulators and emulators, and Amphetamine keeps the Mac awake.",
+  },
+  {
+    name: "Keyboards and mouse",
+    tools: [["Glove80", "", "https://www.moergo.com"], ["Apple Magic Keyboard", "", "https://en.wikipedia.org/wiki/Magic_Keyboard_(Mac)"], ["Logitech MX Master 2S", "", "https://www.rtings.com/mouse/reviews/logitech/mx-master-2s"]],
   },
   {
     name: "Reviewing plans",
