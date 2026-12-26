@@ -30,7 +30,7 @@ function opening(body = "") {
       {
         posts.map((post) => (
           <article class="animate space-y-4 py-12 first:pt-0">
-            <h2 class="post-title">
+            <h2 class="post-title" transition:name={`title-${post.id}`}>
               <a href={`/blog/${post.id}`} class="hover:underline">{post.data.title}</a>
             </h2>
             <p class="text-sm">
