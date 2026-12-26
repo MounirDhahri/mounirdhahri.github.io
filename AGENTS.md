@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Personal site and blog for Mounir Dhahri. Built on the [Astro Micro](https://github.com/trevortylerlee/astro-micro) theme (Astro 6, Tailwind 4, Pagefind search), installed with Bun, deployed to GitHub Pages.
+Personal site and blog for Mounir Dhahri. Built on the [Astro Micro](https://github.com/trevortylerlee/astro-micro) theme (Astro 6, Tailwind 4), installed with Bun, deployed to GitHub Pages.
 
 ## Commands
 
