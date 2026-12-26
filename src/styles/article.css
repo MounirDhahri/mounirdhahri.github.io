@@ -175,7 +175,7 @@ article.post tbody tr:hover td:first-child {
 /* Black footer with the moving frame colours along its top edge. */
 footer.site-footer {
   position: relative;
-  padding-block: 3.5rem;
+  padding-block: 4rem 1.75rem;
   background: #000;
   color: rgb(255 255 255 / 0.75);
 }
@@ -220,15 +220,89 @@ footer.site-footer::before {
   background: #fff;
   color: #000;
 }
-/* The back to top button sits above the footer, on the page. */
-footer.site-footer div.absolute {
-  top: -6.5rem;
+.footer-connect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding-bottom: 3.5rem;
+}
+.footer-connect h2 {
+  font-family: "Source Serif 4 Variable", serif;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.footer-connect .untyped {
+  color: transparent;
+}
+.footer-connect .typing .typed::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 1em;
+  margin: 0.08em 0 0 0.06em;
+  background: #3b82f6;
+  animation: caret-blink 0.8s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.footer-connect ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+}
+.footer-connect a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+.footer-connect a:hover,
+.footer-connect a:focus-visible {
+  color: #2dd4bf;
+}
+.footer-connect li:nth-child(2) a:is(:hover, :focus-visible) {
+  color: #3b82f6;
+}
+.footer-connect li:nth-child(3) a:is(:hover, :focus-visible) {
+  color: #a78bfa;
+}
+.footer-connect svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+.footer-bottom,
+.footer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+.footer-bottom {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+@media (max-width: 639px) {
+  .footer-tools {
+    width: 100%;
+  }
 }
 footer.site-footer #back-to-top {
   border: 0;
-  color: #18181b;
+  background: none;
+  color: inherit;
 }
-.dark footer.site-footer #back-to-top {
+footer.site-footer #back-to-top:hover,
+footer.site-footer #back-to-top:focus-visible {
   color: #fff;
 }
 .dark footer.site-footer {
