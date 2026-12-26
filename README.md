@@ -7,8 +7,8 @@ Personal site and blog, built with [Astro](https://astro.build) on the [Astro Mi
 ```sh
 bun install
 bun run dev      # http://localhost:4321
-bun run build    # type-checks, then builds to dist/ with the search index
-bun run preview  # serves dist/; search only works here, not in dev
+bun run build    # type-checks, then builds to dist/
+bun run preview  # serves dist/
 ```
 
 ## Write a post
@@ -18,7 +18,7 @@ Create a folder in `src/content/blog/` with an `index.md` (or `index.mdx`) insid
 ```md
 ---
 title: "Post title"
-description: "One sentence for listings, RSS and search results."
+description: "One sentence for listings, RSS and search engine results."
 date: 2026-10-25
 tags: ["astro"]
 draft: true # optional; drafts are left out of the site

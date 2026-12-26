@@ -128,7 +128,7 @@ const related = posts
       <HeadingLinks />
       {
         related.length > 0 && (
-          <section class="not-prose mt-24 space-y-4" data-pagefind-ignore>
+          <section class="not-prose mt-24 space-y-4">
             <p class="font-semibold">Related posts</p>
             {related.map((entry) => <ArrowCard entry={entry} />)}
           </section>
