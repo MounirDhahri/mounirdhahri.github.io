@@ -55,7 +55,7 @@ My real worry is the wrong people getting access to data. Not every company can 
 
 ### Open source feels shaky
 
-This one is hard for me to write, and I don’t say it lightly. I joined Artsy partly because it’s an open source company, and I believe in it. But a lot of open source exists to save others the time of building what you’ve already built, and machines are about to do that for everyone. I’m not sure that’s reason enough anymore, and it makes me sad to say it. It might be even be opening doors for security problems, and competitors and their agents can see and copy what you’re building. So we need to be deliberate about what we open, and why. I honestly don’t know how open source evolves from here, at least for projects.
+This one is hard for me to write, and I don’t say it lightly. I joined Artsy partly because it’s an open source company, and I believe in it. But a lot of open source exists to save others the time of building what you’ve already built, and machines are about to do that for everyone. I’m not sure that’s reason enough anymore, and it makes me sad to say it. It might even be opening doors for security problems, and competitors and their agents can see and copy what you’re building. So we need to be deliberate about what we open, and why. I honestly don’t know how open source evolves from here, at least for projects.
 
 ### Habit is hard to change
 
